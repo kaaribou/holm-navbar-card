@@ -36,7 +36,13 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.8.0
+### 🆕 What's new in 1.9.0
+
+- 🎯 **Bar centred on the view** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)): on desktop, the bar (bottom or top) is centred on the dashboard content, no longer on the whole screen; the Home Assistant sidebar is no longer counted. Submenus, the mini player and the side rail also stay within the view area.
+- ↔️ **Bar width** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)): icons are now **centred** in the bar (no more empty space on the right with few tabs), and a new **Width on desktop** option (`bar_width`): *Normal*, *Fit to the buttons* (`auto`) or a fixed width in pixels (`bar_width: 700`). See [Width and centring](#width-and-centring).
+- Card update only: refresh your browser (Ctrl+F5).
+
+### What's new in 1.8.0
 
 - ⬆️ **Bar at the top** ([#8](https://github.com/kaaribou/holm-navbar-card/issues/8)): *Position on desktop* → **Top** (floating, under the Home Assistant header) and *On mobile* → **Docked at the top**. The view content moves down accordingly, sub-menus open downwards and the mini player sits under the bar. See [The bar at the top](#the-bar-at-the-top).
 - 🔠 **Icon and text size** ([#9](https://github.com/kaaribou/holm-navbar-card/issues/9)): new **Size** option (Normal, Large, Extra large) that enlarges icons, labels, badges and bar height together; exact sizes in YAML with `icon_size` and `label_size`. See [Size](#icon-and-text-size).
@@ -103,6 +109,7 @@ Card and editor translated into **English, French, German, Spanish, Italian, Dut
 - [Music](#music)
 - [The bar at the top](#the-bar-at-the-top)
 - [Icon and text size](#icon-and-text-size)
+- [Width and centring](#width-and-centring)
 - [Hide the bar on a condition](#hide-the-bar-on-a-condition)
 - [General options](#general-options)
 - [Full YAML example](#full-yaml-example)
@@ -348,6 +355,17 @@ Like the other positions, it can be chosen for a single view (*Settings for this
 
 For exact values (YAML): `icon_size: 30` and `label_size: 13` (in pixels); the bar grows to fit them. Size can also be set for a single view (larger on a wall tablet, for instance).
 
+## Width and centring
+
+![Normal, Fit to the buttons and fixed (700 px) width](docs/images/largeur.png)
+
+- **Centring**: on desktop, the bar is centred on the **view area**, to the right of the Home Assistant sidebar (and follows it when it opens or closes). Without a sidebar (kiosk-mode, mobile), it's the centre of the screen.
+- **Width on desktop** (`bar_width`), at the bottom or top:
+  - **Normal** (`normal`, default, top of the picture): at least 520 px, tabs keep their width and are **centred** in the bar;
+  - **Fit to the buttons** (`auto`, middle): the bar hugs its tabs exactly, with no empty space;
+  - **a width in pixels** (`bar_width: 700`, bottom; type it in the field): the bar has that width and the tabs share it.
+- On mobile the bar keeps the full screen width; on the side (`left` / `right`) it keeps its rail width.
+
 ## Hide the bar on a condition
 
 The card's **Visibility** tab (or `visibility:` in YAML) works: when the condition is not met, Home Assistant hides the card **and the bar disappears from that view**; it comes back as soon as the condition is met again, without reloading. All Home Assistant conditions work: entity state, numeric value, user, screen size, and / or / not.
@@ -373,6 +391,7 @@ The condition applies to the view the card is in: put it on the card of each vie
 | `mobile_style` | `docked` (stuck to the bottom), `floating`, `top` (docked at the top) | `docked` |
 | `desktop_position` | `bottom`, `top`, `left`, `right`, `hidden` | `bottom` |
 | `size` | `normal`, `large`, `xlarge`: size of icons, labels and the bar | `normal` |
+| `bar_width` | Width on desktop: `normal` (520 px min., centred tabs), `auto` (fit to the buttons) or a number in px | `normal` |
 | `icon_size` / `label_size` | (YAML) exact icon / label size, in px | from `size` |
 | `auto_hide` | hide the bar when scrolling | `false` |
 | `haptic` | vibration on tap (mobile app) | `true` |

@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.8.0";
+  const VERSION = "1.9.0";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -76,7 +76,7 @@
       f_action: "Au toucher", f_perform_action: "Action (ex. script.bonne_nuit)", f_badge_entities: "Pastille : compter les entités actives", f_users: "Visible seulement pour (nom d'utilisateur)",
       f_music: "Note de musique si lecture en cours + lecteurs à l'appui long", f_music_players: "Lecteurs surveillés (vide = tous ceux de Music Assistant)",
       f_label_lines: "Lignes des libellés", f_language: "Langue", f_cards_position: "Position des cartes",
-      f_size: "Taille", o_s1: "Normale", o_s2: "Grande", o_s3: "Très grande", o_pos_top: "En haut", o_docked_top: "Dockée en haut",
+      f_size: "Taille", o_s1: "Normale", o_s2: "Grande", o_s3: "Très grande", o_pos_top: "En haut", o_docked_top: "Dockée en haut", f_bar_width: "Largeur sur ordinateur", o_bw_normal: "Normale (520 px min., icônes centrées)", o_bw_auto: "Ajustée aux boutons",
       o_active: "Onglet actif", o_all: "Tous", o_none: "Aucun", o_docked: "Dockée en bas", o_floating: "Flottante", o_bottom: "En bas", o_left: "À gauche", o_right: "À droite", o_hidden: "Masquée",
       o_only_playing: "Seulement pendant la lecture", o_always: "Toujours", o_cover: "Pochette", o_vinyl: "Vinyle",
       o_lines1: "1 ligne", o_lines2: "2 lignes", o_lines3: "3 lignes", o_lines0: "Illimité", o_auto: "Automatique (langue de Home Assistant)", o_top: "Au-dessus des tuiles", o_below: "Sous les tuiles",
@@ -116,7 +116,7 @@
       f_action: "On tap", f_perform_action: "Action (e.g. script.good_night)", f_badge_entities: "Badge: count active entities", f_users: "Only visible to (user name)",
       f_music: "Music note while playing + players on long press", f_music_players: "Watched players (empty = all Music Assistant players)",
       f_label_lines: "Label lines", f_language: "Language", f_cards_position: "Cards position",
-      f_size: "Size", o_s1: "Normal", o_s2: "Large", o_s3: "Extra large", o_pos_top: "Top", o_docked_top: "Docked at the top",
+      f_size: "Size", o_s1: "Normal", o_s2: "Large", o_s3: "Extra large", o_pos_top: "Top", o_docked_top: "Docked at the top", f_bar_width: "Width on desktop", o_bw_normal: "Normal (520 px min., centred icons)", o_bw_auto: "Fit to the buttons",
       o_active: "Active tab", o_all: "All", o_none: "None", o_docked: "Docked at the bottom", o_floating: "Floating", o_bottom: "Bottom", o_left: "Left", o_right: "Right", o_hidden: "Hidden",
       o_only_playing: "Only while playing", o_always: "Always", o_cover: "Cover", o_vinyl: "Vinyl",
       o_lines1: "1 line", o_lines2: "2 lines", o_lines3: "3 lines", o_lines0: "Unlimited", o_auto: "Automatic (Home Assistant language)", o_top: "Above the tiles", o_below: "Below the tiles",
@@ -158,7 +158,7 @@
       f_action: "Beim Tippen", f_perform_action: "Aktion (z. B. script.gute_nacht)", f_badge_entities: "Plakette: aktive Entitäten zählen", f_users: "Nur sichtbar für (Benutzername)",
       f_music: "Musiknote bei Wiedergabe + Player bei langem Drücken", f_music_players: "Überwachte Player (leer = alle von Music Assistant)",
       f_label_lines: "Zeilen der Beschriftung", f_language: "Sprache", f_cards_position: "Position der Karten",
-      f_size: "Größe", o_s1: "Normal", o_s2: "Groß", o_s3: "Sehr groß", o_pos_top: "Oben", o_docked_top: "Oben angedockt",
+      f_size: "Größe", o_s1: "Normal", o_s2: "Groß", o_s3: "Sehr groß", o_pos_top: "Oben", o_docked_top: "Oben angedockt", f_bar_width: "Breite am Computer", o_bw_normal: "Normal (mind. 520 px, Symbole zentriert)", o_bw_auto: "An die Schaltflächen angepasst",
       o_active: "Aktiver Tab", o_all: "Alle", o_none: "Keine", o_docked: "Unten angedockt", o_floating: "Schwebend", o_bottom: "Unten", o_left: "Links", o_right: "Rechts", o_hidden: "Ausgeblendet",
       o_only_playing: "Nur während der Wiedergabe", o_always: "Immer", o_cover: "Cover", o_vinyl: "Vinyl",
       o_lines1: "1 Zeile", o_lines2: "2 Zeilen", o_lines3: "3 Zeilen", o_lines0: "Unbegrenzt", o_auto: "Automatisch (Sprache von Home Assistant)", o_top: "Über den Kacheln", o_below: "Unter den Kacheln",
@@ -200,7 +200,7 @@
       f_action: "Al tocar", f_perform_action: "Acción (p. ej. script.buenas_noches)", f_badge_entities: "Indicador: contar entidades activas", f_users: "Visible solo para (nombre de usuario)",
       f_music: "Nota musical si hay reproducción + reproductores con pulsación larga", f_music_players: "Reproductores vigilados (vacío = todos los de Music Assistant)",
       f_label_lines: "Líneas de las etiquetas", f_language: "Idioma", f_cards_position: "Posición de las tarjetas",
-      f_size: "Tamaño", o_s1: "Normal", o_s2: "Grande", o_s3: "Muy grande", o_pos_top: "Arriba", o_docked_top: "Fija arriba",
+      f_size: "Tamaño", o_s1: "Normal", o_s2: "Grande", o_s3: "Muy grande", o_pos_top: "Arriba", o_docked_top: "Fija arriba", f_bar_width: "Ancho en ordenador", o_bw_normal: "Normal (mín. 520 px, iconos centrados)", o_bw_auto: "Ajustado a los botones",
       o_active: "Pestaña activa", o_all: "Todas", o_none: "Ninguna", o_docked: "Fija abajo", o_floating: "Flotante", o_bottom: "Abajo", o_left: "A la izquierda", o_right: "A la derecha", o_hidden: "Oculta",
       o_only_playing: "Solo durante la reproducción", o_always: "Siempre", o_cover: "Carátula", o_vinyl: "Vinilo",
       o_lines1: "1 línea", o_lines2: "2 líneas", o_lines3: "3 líneas", o_lines0: "Sin límite", o_auto: "Automático (idioma de Home Assistant)", o_top: "Encima de los mosaicos", o_below: "Debajo de los mosaicos",
@@ -242,7 +242,7 @@
       f_action: "Al tocco", f_perform_action: "Azione (es. script.buonanotte)", f_badge_entities: "Badge: conta le entità attive", f_users: "Visibile solo per (nome utente)",
       f_music: "Nota musicale durante la riproduzione + lettori con pressione lunga", f_music_players: "Lettori monitorati (vuoto = tutti quelli di Music Assistant)",
       f_label_lines: "Righe delle etichette", f_language: "Lingua", f_cards_position: "Posizione delle schede",
-      f_size: "Dimensione", o_s1: "Normale", o_s2: "Grande", o_s3: "Molto grande", o_pos_top: "In alto", o_docked_top: "Ancorata in alto",
+      f_size: "Dimensione", o_s1: "Normale", o_s2: "Grande", o_s3: "Molto grande", o_pos_top: "In alto", o_docked_top: "Ancorata in alto", f_bar_width: "Larghezza su computer", o_bw_normal: "Normale (min. 520 px, icone centrate)", o_bw_auto: "Adattata ai pulsanti",
       o_active: "Scheda attiva", o_all: "Tutte", o_none: "Nessuna", o_docked: "Ancorata in basso", o_floating: "Fluttuante", o_bottom: "In basso", o_left: "A sinistra", o_right: "A destra", o_hidden: "Nascosta",
       o_only_playing: "Solo durante la riproduzione", o_always: "Sempre", o_cover: "Copertina", o_vinyl: "Vinile",
       o_lines1: "1 riga", o_lines2: "2 righe", o_lines3: "3 righe", o_lines0: "Illimitate", o_auto: "Automatica (lingua di Home Assistant)", o_top: "Sopra i riquadri", o_below: "Sotto i riquadri",
@@ -284,7 +284,7 @@
       f_action: "Bij tikken", f_perform_action: "Actie (bijv. script.welterusten)", f_badge_entities: "Badge: actieve entiteiten tellen", f_users: "Alleen zichtbaar voor (gebruikersnaam)",
       f_music: "Muzieknoot tijdens afspelen + spelers bij lang indrukken", f_music_players: "Gevolgde spelers (leeg = alle van Music Assistant)",
       f_label_lines: "Regels van de labels", f_language: "Taal", f_cards_position: "Positie van de kaarten",
-      f_size: "Grootte", o_s1: "Normaal", o_s2: "Groot", o_s3: "Zeer groot", o_pos_top: "Bovenaan", o_docked_top: "Bovenaan vast",
+      f_size: "Grootte", o_s1: "Normaal", o_s2: "Groot", o_s3: "Zeer groot", o_pos_top: "Bovenaan", o_docked_top: "Bovenaan vast", f_bar_width: "Breedte op computer", o_bw_normal: "Normaal (min. 520 px, pictogrammen gecentreerd)", o_bw_auto: "Passend bij de knoppen",
       o_active: "Actief tabblad", o_all: "Alle", o_none: "Geen", o_docked: "Onderaan vast", o_floating: "Zwevend", o_bottom: "Onderaan", o_left: "Links", o_right: "Rechts", o_hidden: "Verborgen",
       o_only_playing: "Alleen tijdens afspelen", o_always: "Altijd", o_cover: "Hoes", o_vinyl: "Vinyl",
       o_lines1: "1 regel", o_lines2: "2 regels", o_lines3: "3 regels", o_lines0: "Onbeperkt", o_auto: "Automatisch (taal van Home Assistant)", o_top: "Boven de tegels", o_below: "Onder de tegels",
@@ -326,7 +326,7 @@
       f_action: "Ao tocar", f_perform_action: "Ação (ex. script.boa_noite)", f_badge_entities: "Indicador: contar entidades ativas", f_users: "Visível apenas para (nome de utilizador)",
       f_music: "Nota musical durante a reprodução + leitores com toque longo", f_music_players: "Leitores vigiados (vazio = todos os do Music Assistant)",
       f_label_lines: "Linhas das etiquetas", f_language: "Idioma", f_cards_position: "Posição dos cartões",
-      f_size: "Tamanho", o_s1: "Normal", o_s2: "Grande", o_s3: "Muito grande", o_pos_top: "Em cima", o_docked_top: "Fixa em cima",
+      f_size: "Tamanho", o_s1: "Normal", o_s2: "Grande", o_s3: "Muito grande", o_pos_top: "Em cima", o_docked_top: "Fixa em cima", f_bar_width: "Largura no computador", o_bw_normal: "Normal (mín. 520 px, ícones centrados)", o_bw_auto: "Ajustada aos botões",
       o_active: "Separador ativo", o_all: "Todos", o_none: "Nenhum", o_docked: "Fixa em baixo", o_floating: "Flutuante", o_bottom: "Em baixo", o_left: "À esquerda", o_right: "À direita", o_hidden: "Oculta",
       o_only_playing: "Só durante a reprodução", o_always: "Sempre", o_cover: "Capa", o_vinyl: "Vinil",
       o_lines1: "1 linha", o_lines2: "2 linhas", o_lines3: "3 linhas", o_lines0: "Ilimitado", o_auto: "Automático (idioma do Home Assistant)", o_top: "Acima dos mosaicos", o_below: "Abaixo dos mosaicos",
@@ -368,7 +368,7 @@
       f_action: "Po dotknięciu", f_perform_action: "Akcja (np. script.dobranoc)", f_badge_entities: "Plakietka: licz aktywne encje", f_users: "Widoczne tylko dla (nazwa użytkownika)",
       f_music: "Nuta podczas odtwarzania + odtwarzacze po długim naciśnięciu", f_music_players: "Obserwowane odtwarzacze (puste = wszystkie z Music Assistant)",
       f_label_lines: "Wiersze etykiet", f_language: "Język", f_cards_position: "Pozycja kart",
-      f_size: "Rozmiar", o_s1: "Normalny", o_s2: "Duży", o_s3: "Bardzo duży", o_pos_top: "Na górze", o_docked_top: "Zadokowany na górze",
+      f_size: "Rozmiar", o_s1: "Normalny", o_s2: "Duży", o_s3: "Bardzo duży", o_pos_top: "Na górze", o_docked_top: "Zadokowany na górze", f_bar_width: "Szerokość na komputerze", o_bw_normal: "Normalna (min. 520 px, ikony wyśrodkowane)", o_bw_auto: "Dopasowana do przycisków",
       o_active: "Aktywna zakładka", o_all: "Wszystkie", o_none: "Brak", o_docked: "Zadokowany na dole", o_floating: "Pływający", o_bottom: "Na dole", o_left: "Po lewej", o_right: "Po prawej", o_hidden: "Ukryty",
       o_only_playing: "Tylko podczas odtwarzania", o_always: "Zawsze", o_cover: "Okładka", o_vinyl: "Winyl",
       o_lines1: "1 wiersz", o_lines2: "2 wiersze", o_lines3: "3 wiersze", o_lines0: "Bez limitu", o_auto: "Automatycznie (język Home Assistant)", o_top: "Nad kafelkami", o_below: "Pod kafelkami",
@@ -493,7 +493,7 @@
     t(key, ...a) { return tr(langOf(this.config, this.hass), key, ...a); }
     connectedCallback() {
       clearInterval(this._visPoll);
-      this._visPoll = setInterval(() => { const h = hiddenByHA(); if (h !== this._hidHA) { this._hidHA = h; if (h) this.closePop(); this._checkScope(); } }, 500);
+      this._visPoll = setInterval(() => { this._area(); const h = hiddenByHA(); if (h !== this._hidHA) { this._hidHA = h; if (h) this.closePop(); this._checkScope(); } }, 500);
       window.addEventListener("location-changed", this._onLoc);
       window.addEventListener("popstate", this._onLoc);
       window.addEventListener("resize", this._onResize);
@@ -611,11 +611,32 @@
         return r.height > 0 && r.bottom > 0 ? Math.round(r.bottom) : 0;
       } catch (e) { return 0; }
     }
+    // zone de la vue, sans la barre latérale de Home Assistant (#11) : la barre se centre sur le contenu, pas sur l'écran
+    _area() {
+      let l = 0, r = 0;
+      try {
+        const ha = document.querySelector("home-assistant");
+        const main = ha && ha.shadowRoot.querySelector("home-assistant-main");
+        const ppr = main && main.shadowRoot.querySelector("partial-panel-resolver");
+        const b = ppr && ppr.getBoundingClientRect();
+        if (b && b.width > 200) { l = Math.max(0, Math.round(b.left)); r = Math.max(0, Math.round(window.innerWidth - b.right)); }
+      } catch (e) { /* ignore */ }
+      if (l !== this._aL || r !== this._aR) {
+        this._aL = l; this._aR = r;
+        this.style.setProperty("--hn-l", `${l}px`); this.style.setProperty("--hn-r", `${r}px`);
+        if (this._place) requestAnimationFrame(() => this._place());
+      }
+    }
     _layout() {
+      this._area();
       const desk = this._desktop(), ms = this.config.mobile_style || "docked";
       const pos = desk ? this.config.desktop_position || "bottom" : ms === "top" ? "top" : "bottom";
       this.dataset.pos = pos;
       this.dataset.labels = this.config.labels || "active";
+      // largeur sur ordinateur (#11) : normale (520 px min.), ajustée aux boutons (auto) ou fixe en px
+      const bw = this.config.bar_width;
+      this.dataset.bw = bw === "auto" ? "auto" : +bw > 0 ? "px" : "normal";
+      this.style.setProperty("--bw", +bw > 0 ? `${+bw}px` : "auto");
       this.dataset.docked = !desk && (ms === "docked" || ms === "top") ? "1" : "0";
       // taille (#9) : échelle générale, et tailles précises en YAML (icon_size, label_size en px)
       const sc = SIZE_SCALE[this.config.size] || (+this.config.size > 0 ? +this.config.size : 1);
@@ -985,11 +1006,11 @@
 
     static css() {
       return `
-      :host { position: fixed; inset: 0; pointer-events: none; z-index: 6; --accent: #26c6da; --s: 1; --icz: 24px; --lbz: 10px; --dd: 0px; --hn-top: 0px; --tl-lines: 2; --lb-lines: 2; font-family: var(--paper-font-body1_-_font-family, inherit); }
+      :host { position: fixed; top: 0; bottom: 0; left: var(--hn-l, 0px); right: var(--hn-r, 0px); pointer-events: none; z-index: 6; --accent: #26c6da; --s: 1; --icz: 24px; --lbz: 10px; --dd: 0px; --hn-top: 0px; --tl-lines: 2; --lb-lines: 2; font-family: var(--paper-font-body1_-_font-family, inherit); }
       button { font: inherit; color: inherit; border: 0; background: none; padding: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
       .dock {
         position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 10px); transform: translateX(-50%);
-        width: min(calc(100vw - 16px), 640px); box-sizing: border-box; padding: 6px;
+        width: min(calc(100% - 16px), 640px); box-sizing: border-box; padding: 6px;
         border-radius: 28px; pointer-events: auto;
         background: linear-gradient(180deg, rgba(34,46,56,.62), rgba(14,20,28,.72));
         backdrop-filter: blur(22px) saturate(180%); -webkit-backdrop-filter: blur(22px) saturate(180%);
@@ -1049,7 +1070,12 @@
       :host([data-pos="left"]) .it, :host([data-pos="right"]) .it { flex: 0 0 auto; min-height: calc(58px * var(--s)); }
       :host([data-pos="left"].hidden) .dock, :host([data-pos="right"].hidden) .dock { transform: translateY(-50%); opacity: 1; }
       :host([data-pos="hidden"]) .dock { display: none; }
-      @media (min-width: 1024px) { :host([data-pos="bottom"]) .dock, :host([data-pos="top"]) .dock { width: auto; min-width: 520px; } :host([data-pos="bottom"]) .it, :host([data-pos="bottom"]) .it.active, :host([data-pos="top"]) .it, :host([data-pos="top"]) .it.active { flex: 0 0 calc(76px * var(--s)); } }
+      @media (min-width: 1024px) { :host([data-pos="bottom"]) .dock, :host([data-pos="top"]) .dock { width: auto; min-width: min(520px, calc(100% - 16px)); max-width: calc(100% - 16px); }
+        :host([data-pos="bottom"]) .items, :host([data-pos="top"]) .items { justify-content: center; }
+        :host([data-bw="auto"][data-pos="bottom"]) .dock, :host([data-bw="auto"][data-pos="top"]) .dock { min-width: 0; }
+        :host([data-bw="px"][data-pos="bottom"]) .dock, :host([data-bw="px"][data-pos="top"]) .dock { width: min(var(--bw), calc(100% - 16px)); min-width: 0; }
+        :host([data-bw="px"][data-pos="bottom"]) .it, :host([data-bw="px"][data-pos="top"]) .it { flex: 1 1 0 !important; } }
+      @media (min-width: 1024px) { :host([data-pos="bottom"]) .it, :host([data-pos="bottom"]) .it.active, :host([data-pos="top"]) .it, :host([data-pos="top"]) .it.active { flex: 0 0 calc(76px * var(--s)); } }
       /* #8 : barre en haut, sous l'en-tête (flottante sur ordinateur, collée sur mobile) */
       :host([data-pos="top"]) .dock { top: calc(var(--hn-top) + 10px); bottom: auto; }
       :host([data-pos="top"].hidden) .dock { transform: translate(-50%, calc(-100% - 30px - var(--hn-top))); }
@@ -1057,7 +1083,7 @@
       :host([data-pos="top"][data-docked="1"].hidden) .dock { transform: translateY(calc(-100% - 10px - var(--hn-top))); }
 
       /* mini lecteur Music Assistant */
-      .music { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px + var(--dd)); transform: translate(-50%, 24px) scale(.96); width: min(calc(100vw - 16px), 520px); pointer-events: none; opacity: 0; transition: opacity .35s, transform .45s cubic-bezier(.3,1.4,.5,1); }
+      .music { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px + var(--dd)); transform: translate(-50%, 24px) scale(.96); width: min(calc(100% - 16px), 520px); pointer-events: none; opacity: 0; transition: opacity .35s, transform .45s cubic-bezier(.3,1.4,.5,1); }
       :host([data-music]) .music { pointer-events: auto; opacity: 1; transform: translate(-50%, 0); }
       .music holm-music-card { display: block; filter: drop-shadow(0 12px 28px rgba(0,0,0,.45)); }
       :host([data-docked="1"]) .music { bottom: calc(env(safe-area-inset-bottom) + 78px + var(--dd)); }
@@ -1074,7 +1100,7 @@
       .scrim { position: absolute; inset: 0; background: rgba(4,8,12,.35); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); opacity: 0; transition: opacity .25s; }
       :host(.open) .scrim { opacity: 1; pointer-events: auto; }
       .pop {
-        position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 76px + var(--dd)); width: min(calc(100vw - 20px), 460px); box-sizing: border-box;
+        position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 76px + var(--dd)); width: min(calc(100% - 20px), 460px); box-sizing: border-box;
         padding: 12px; border-radius: 26px; pointer-events: none; opacity: 0; display: flex; flex-direction: column;
         transform-origin: var(--ox, 50%) 100%; transform: translateX(-50%) translateY(16px) scale(.92);
         background: linear-gradient(180deg, rgba(30,42,52,.78), rgba(12,18,26,.88));
@@ -1120,13 +1146,13 @@
       :host(.open) .cw { animation: tin .4s cubic-bezier(.3,1.3,.5,1) forwards; }
       ${Array.from({ length: 8 }, (_, i) => `:host(.open) .cw:nth-child(${i + 1}) { animation-delay: ${i * 40}ms; }`).join("\n")}
       .cw > * { display: block; --ha-card-border-radius: 18px; }
-      .pop.has-cards { width: min(calc(100vw - 20px), 520px); }
-      .pop[data-pw="narrow"] { width: min(calc(100vw - 20px), 360px); }
-      .pop[data-pw="normal"] { width: min(calc(100vw - 20px), 460px); }
-      .pop[data-pw="large"] { width: min(calc(100vw - 20px), 640px); }
-      .pop[data-pw="xlarge"] { width: min(calc(100vw - 20px), 860px); }
-      .pop[data-pw="full"] { width: calc(100vw - 20px); }
-      :host([data-pos="left"]) .pop[data-pw="full"], :host([data-pos="right"]) .pop[data-pw="full"] { width: calc(100vw - 120px); }
+      .pop.has-cards { width: min(calc(100% - 20px), 520px); }
+      .pop[data-pw="narrow"] { width: min(calc(100% - 20px), 360px); }
+      .pop[data-pw="normal"] { width: min(calc(100% - 20px), 460px); }
+      .pop[data-pw="large"] { width: min(calc(100% - 20px), 640px); }
+      .pop[data-pw="xlarge"] { width: min(calc(100% - 20px), 860px); }
+      .pop[data-pw="full"] { width: calc(100% - 20px); }
+      :host([data-pos="left"]) .pop[data-pw="full"], :host([data-pos="right"]) .pop[data-pw="full"] { width: calc(100% - 120px); }
       .players holm-music-card { display: block; opacity: 0; transform: translateY(8px); }
       :host(.open) .players holm-music-card { animation: tin .4s cubic-bezier(.3,1.3,.5,1) forwards; }
       ${Array.from({ length: 8 }, (_, i) => `:host(.open) .players holm-music-card:nth-of-type(${i + 1}) { animation-delay: ${40 + i * 50}ms; }`).join("\n")}
@@ -1138,7 +1164,7 @@
       @keyframes eq { 0%, 100% { transform: scaleY(.3); } 50% { transform: scaleY(1); } }
       .pl-e { display: flex; align-items: center; gap: 10px; padding: 14px; border-radius: 18px; font-size: 13px; color: rgba(225,238,244,.7); background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(255,255,255,.06); }
       .pl-e ha-icon { --mdc-icon-size: 26px; color: var(--accent); opacity: .8; }
-      .pop.mus { width: min(calc(100vw - 20px), 520px); }
+      .pop.mus { width: min(calc(100% - 20px), 520px); }
       .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
       .grid[data-n="2"], .grid[data-n="4"] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .tile {
@@ -1987,6 +2013,7 @@
           ] },
           { type: "grid", name: "", schema: [
             { name: "size", selector: { select: { mode: "dropdown", options: [{ value: "normal", label: this.t("o_s1") }, { value: "large", label: this.t("o_s2") }, { value: "xlarge", label: this.t("o_s3") }] } } },
+            { name: "bar_width", selector: { select: { mode: "dropdown", custom_value: true, options: [{ value: "normal", label: this.t("o_bw_normal") }, { value: "auto", label: this.t("o_bw_auto") }] } } },
           ] },
           { type: "grid", name: "", schema: [
             { name: "theme", selector: { select: { mode: "dropdown", options: [{ value: "auto", label: this.t("o_tauto") }, { value: "dark", label: this.t("o_tdark") }, { value: "light", label: this.t("o_tlight") }, { value: "theme", label: this.t("o_ttheme") }] } } },

@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.9.0
+- **Barre centrée sur la vue** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : la barre (et ses sous-menus, le mini lecteur, le rail sur le côté) occupe la zone de la vue, à droite de la barre latérale de Home Assistant, et non plus tout l'écran ; recalculé quand la barre latérale s'ouvre ou se ferme.
+- **Largeur de la barre** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : onglets centrés dans la barre quand il reste de la place (plus de vide à droite) ; nouvelle option `bar_width` (« Largeur sur ordinateur ») : `normal` (par défaut, 520 px min.), `auto` (ajustée aux boutons) ou une largeur en px (onglets répartis).
+- Traductions dans les 8 langues.
+
 ## 1.8.0
 - **Barre en haut** ([#8](https://github.com/kaaribou/holm-navbar-card/issues/8)) : `desktop_position: top` (flottante sous l'en-tête de Home Assistant) et `mobile_style: top` (dockée en haut). Marge de la vue en haut, sous-menus qui s'ouvrent vers le bas, mini lecteur sous la barre, masquage au défilement vers le haut ; si l'en-tête est masqué, la barre se place tout en haut.
 - **Taille** ([#9](https://github.com/kaaribou/holm-navbar-card/issues/9)) : option `size` (`normal`, `large`, `xlarge`) pour les icônes, libellés, pastilles et la hauteur de la barre (et la largeur du rail) ; `icon_size` et `label_size` en px pour des valeurs précises. Réglable aussi par vue.

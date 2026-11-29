@@ -34,7 +34,13 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.8.0
+### 🆕 Nouveautés de la 1.9.0
+
+- 🎯 **Barre centrée sur la vue** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : sur ordinateur, la barre (en bas comme en haut) se centre sur le contenu du tableau de bord et non plus sur tout l'écran ; la barre latérale de Home Assistant n'est plus comptée. Les sous-menus, le mini lecteur et la barre sur le côté restent aussi dans la zone de la vue.
+- ↔️ **Largeur de la barre** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : les icônes sont maintenant **centrées** dans la barre (plus de vide à droite avec peu d'onglets), et nouvelle option **Largeur sur ordinateur** (`bar_width`) : *Normale*, *Ajustée aux boutons* (`auto`) ou une largeur fixe en pixels (`bar_width: 700`). Voir [Largeur et centrage](#largeur-et-centrage).
+- Mise à jour de la carte seulement : rafraîchissez le navigateur (Ctrl+F5).
+
+### Nouveautés de la 1.8.0
 
 - ⬆️ **Barre en haut** ([#8](https://github.com/kaaribou/holm-navbar-card/issues/8)) : *Position sur ordinateur* → **En haut** (flottante, sous l'en-tête de Home Assistant) et *Sur mobile* → **Dockée en haut**. Le contenu de la vue est décalé d'autant, les sous-menus s'ouvrent vers le bas et le mini lecteur se place sous la barre. Voir [La barre en haut](#la-barre-en-haut).
 - 🔠 **Taille des icônes et du texte** ([#9](https://github.com/kaaribou/holm-navbar-card/issues/9)) : nouvelle option **Taille** (Normale, Grande, Très grande) qui agrandit ensemble icônes, libellés, pastilles et hauteur de la barre ; tailles précises en YAML avec `icon_size` et `label_size`. Voir [Taille](#taille-des-icônes-et-du-texte).
@@ -101,6 +107,7 @@ Carte et éditeur traduits en **français, anglais, allemand, espagnol, italien,
 - [Musique](#musique)
 - [La barre en haut](#la-barre-en-haut)
 - [Taille des icônes et du texte](#taille-des-icônes-et-du-texte)
+- [Largeur et centrage](#largeur-et-centrage)
 - [Masquer la barre selon une condition](#masquer-la-barre-selon-une-condition)
 - [Options générales](#options-générales)
 - [Exemple YAML complet](#exemple-yaml-complet)
@@ -346,6 +353,17 @@ Comme les autres positions, elle peut être choisie pour une seule vue (section 
 
 Pour des valeurs précises (YAML) : `icon_size: 30` et `label_size: 13` (en pixels) ; la barre grandit pour les contenir. La taille peut aussi être propre à une vue (par exemple plus grande sur une tablette murale).
 
+## Largeur et centrage
+
+![Largeur Normale, Ajustée aux boutons et fixe (700 px)](docs/images/largeur.png)
+
+- **Centrage** : sur ordinateur, la barre se centre sur la **zone de la vue**, à droite de la barre latérale de Home Assistant (et suit son ouverture ou sa fermeture). Sans barre latérale (kiosk-mode, mobile), c'est le centre de l'écran.
+- **Largeur sur ordinateur** (`bar_width`), en bas ou en haut :
+  - **Normale** (`normal`, par défaut, en haut de l'image) : au moins 520 px, les onglets gardent leur largeur et sont **centrés** dans la barre ;
+  - **Ajustée aux boutons** (`auto`, au milieu) : la barre épouse exactement ses onglets, sans espace vide ;
+  - **une largeur en pixels** (`bar_width: 700`, en bas ; à taper dans le champ) : la barre a cette largeur et les onglets se la partagent.
+- Sur mobile, la barre garde toute la largeur de l'écran ; sur le côté (`left` / `right`), elle garde sa largeur de rail.
+
 ## Masquer la barre selon une condition
 
 L'onglet **Visibilité** de la carte (ou `visibility:` en YAML) fonctionne : quand la condition n'est pas remplie, Home Assistant masque la carte **et la barre disparaît de cette vue** ; elle revient dès que la condition est de nouveau remplie, sans recharger la page. Toutes les conditions de Home Assistant marchent : état d'une entité, valeur numérique, utilisateur, taille d'écran, et / ou / non.
@@ -371,6 +389,7 @@ La condition vaut pour la vue où se trouve la carte : mettez-la sur la carte de
 | `mobile_style` | `docked` (collée en bas), `floating`, `top` (dockée en haut) | `docked` |
 | `desktop_position` | `bottom`, `top`, `left`, `right`, `hidden` | `bottom` |
 | `size` | `normal`, `large`, `xlarge` : taille des icônes, libellés et de la barre | `normal` |
+| `bar_width` | Largeur sur ordinateur : `normal` (520 px min., onglets centrés), `auto` (ajustée aux boutons) ou un nombre en px | `normal` |
 | `icon_size` / `label_size` | (YAML) taille précise des icônes / libellés, en px | selon `size` |
 | `auto_hide` | masquer la barre en faisant défiler | `false` |
 | `haptic` | vibration au toucher (application mobile) | `true` |
