@@ -1,5 +1,13 @@
 # Changelog
 
+## 1.10.0
+- **Le panneau reste ouvert** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : la fermeture d'une fiche d'entité ou de la fenêtre d'une carte (Hue-Like Light Card…) passe par l'historique du navigateur ; le panneau ne se ferme plus que si la page change vraiment. Sous-menu et position de défilement conservés ; la touche Échap dans une boîte de dialogue ne fait plus reculer le panneau.
+- **Option `close_outside`** (« Refermer en touchant à côté », [#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : désactivée, le panneau ne se ferme plus en touchant à côté.
+- **Ouvrir un menu depuis une carte** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : action `fire-dom-event` avec `holm_navbar` (`open`, `toggle`, `back`, `close`) et chemin `onglet/tuile/tuile` (identifiant `id` ou libellé) ; API JavaScript `window.holmNavbar`. Nouveau réglage *Identifiant* sur les onglets et les tuiles.
+- **Refermer en touchant de nouveau l'onglet** ([#13](https://github.com/kaaribou/holm-navbar-card/issues/13)) : option `tab_toggle` (activée par défaut), même depuis un sous-menu.
+- **Bulle active sur le panneau ouvert** ([#14](https://github.com/kaaribou/holm-navbar-card/issues/14)) : option `active_mode` (`auto` par défaut, `panel`, `view`).
+- Traductions dans les 8 langues.
+
 ## 1.9.0
 - **Barre centrée sur la vue** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : la barre (et ses sous-menus, le mini lecteur, le rail sur le côté) occupe la zone de la vue, à droite de la barre latérale de Home Assistant, et non plus tout l'écran ; recalculé quand la barre latérale s'ouvre ou se ferme.
 - **Largeur de la barre** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : onglets centrés dans la barre quand il reste de la place (plus de vide à droite) ; nouvelle option `bar_width` (« Largeur sur ordinateur ») : `normal` (par défaut, 520 px min.), `auto` (ajustée aux boutons) ou une largeur en px (onglets répartis).

@@ -34,7 +34,15 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.9.0
+### 🆕 Nouveautés de la 1.10.0
+
+- 💡 **Le panneau reste ouvert** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : ouvrir puis refermer la fiche d'une entité (ou la fenêtre d'une carte comme Hue-Like Light Card) ne referme plus le panneau ; on retrouve le même sous-menu, au même endroit. Nouvelle option **Refermer en touchant à côté** (`close_outside`) pour ne plus fermer le panneau par erreur.
+- 🔗 **Ouvrir un sous-menu depuis une carte** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : une action `fire-dom-event` avec `holm_navbar` ouvre directement un menu de la barre (« Éclairage › Séjour »). Voir [Ouvrir un menu depuis une carte](#ouvrir-un-menu-depuis-une-carte).
+- 👆 **Refermer en touchant de nouveau l'onglet** ([#13](https://github.com/kaaribou/holm-navbar-card/issues/13)) : un second appui sur l'onglet du panneau ouvert le referme, même depuis un sous-sous-menu.
+- 🫧 **La bulle suit le panneau ouvert** ([#14](https://github.com/kaaribou/holm-navbar-card/issues/14)) : l'onglet dont le panneau est ouvert prend la bulle animée, sa couleur et son libellé ; à la fermeture, la bulle revient sur l'onglet de la vue affichée. Option **Onglet mis en avant** (`active_mode`).
+- Mise à jour de la carte seulement : rafraîchissez le navigateur (Ctrl+F5).
+
+### Nouveautés de la 1.9.0
 
 - 🎯 **Barre centrée sur la vue** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : sur ordinateur, la barre (en bas comme en haut) se centre sur le contenu du tableau de bord et non plus sur tout l'écran ; la barre latérale de Home Assistant n'est plus comptée. Les sous-menus, le mini lecteur et la barre sur le côté restent aussi dans la zone de la vue.
 - ↔️ **Largeur de la barre** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)) : les icônes sont maintenant **centrées** dans la barre (plus de vide à droite avec peu d'onglets), et nouvelle option **Largeur sur ordinateur** (`bar_width`) : *Normale*, *Ajustée aux boutons* (`auto`) ou une largeur fixe en pixels (`bar_width: 700`). Voir [Largeur et centrage](#largeur-et-centrage).
@@ -103,6 +111,8 @@ Carte et éditeur traduits en **français, anglais, allemand, espagnol, italien,
 - [Les onglets](#les-onglets)
 - [Sous-menus](#sous-menus)
 - [Cartes dans le panneau](#cartes-dans-le-panneau)
+- [Ouvrir, refermer et onglet actif](#ouvrir-refermer-et-onglet-actif)
+- [Ouvrir un menu depuis une carte](#ouvrir-un-menu-depuis-une-carte)
 - [Pastilles](#pastilles)
 - [Musique](#musique)
 - [La barre en haut](#la-barre-en-haut)
@@ -213,6 +223,7 @@ accent: "#ff7043"   # facultatif : réglages propres à ce tableau de bord
 | **Pastille** | Entités à compter (voir [Pastilles](#pastilles)). |
 | **Note de musique…** | Active l'indicateur musique et la liste des lecteurs à l'appui long (voir [Musique](#musique)). |
 | **Visible seulement pour** | Noms d'utilisateurs Home Assistant. Vide = tout le monde. |
+| **Identifiant** | Nom court (`eclairage`) pour ouvrir ce menu depuis une carte (voir [Ouvrir un menu depuis une carte](#ouvrir-un-menu-depuis-une-carte)). Facultatif : à défaut, le libellé sert d'identifiant. Existe aussi sur les tuiles. |
 
 Un onglet **avec une vue** y mène au toucher et ouvre son sous-menu à l'appui long. Un onglet **sans vue** ouvre directement son sous-menu.
 
@@ -255,6 +266,8 @@ Un onglet ou une tuile qui n'a **que des cartes** (sans tuiles) ouvre directemen
 
 Les actions des cartes (clic, appui long, navigation, fenêtre d'informations…) fonctionnent comme sur un tableau de bord.
 
+Une carte du panneau peut ouvrir la fiche d'une entité ou sa propre fenêtre (Hue-Like Light Card, Bubble Card…) : la fenêtre s'affiche au premier plan et, à sa fermeture, **le panneau est toujours ouvert**, au même niveau de sous-menu et à la même position de défilement. On peut ainsi régler plusieurs lampes à la suite sans refaire le chemin.
+
 ### Dimensionner les cartes
 
 | Réglage | Effet |
@@ -277,6 +290,60 @@ cards_size:
   - null            # 1 colonne
   - { span: full }  # toute la ligne
 ```
+
+---
+
+## Ouvrir, refermer et onglet actif
+
+![Onglet mis en avant pendant que son panneau est ouvert](docs/images/onglet-actif-panneau.png)
+
+*Le panneau « Éclairage › Séjour » est ouvert : l'onglet **Éclairage** porte la bulle animée, dans sa couleur, avec son libellé.*
+
+- **Ouvrir** : toucher un onglet sans vue (ou appui long sur un onglet avec vue).
+- **Refermer** :
+  - toucher **de nouveau l'onglet** du panneau ouvert, même depuis un sous-sous-menu (option **Refermer en touchant de nouveau l'onglet**, `tab_toggle`, activée par défaut) ;
+  - toucher **à côté du panneau** (option **Refermer en touchant à côté**, `close_outside`, activée par défaut ; désactivez-la pour ne plus fermer le panneau par erreur : il se ferme alors avec son onglet, un autre onglet, ou la touche Échap) ;
+  - toucher **un autre onglet** : son panneau remplace le premier, ou sa vue s'ouvre.
+- **Fiches d'entités et fenêtres des cartes** : elles s'ouvrent au-dessus du panneau ; les refermer (croix, Échap, bouton retour du téléphone) **ne ferme pas** le panneau.
+- **La bulle animée** (couleur de l'onglet, halo, libellé si *Libellés* = *Onglet actif*) se pose sur l'onglet mis en avant. Option **Onglet mis en avant** (`active_mode`) :
+
+| Valeur | La bulle est sur… |
+|---|---|
+| `auto` (par défaut) | l'onglet du **panneau ouvert** ; panneau fermé, l'onglet de la **vue affichée** (aucune bulle si aucun onglet ne correspond) |
+| `panel` | l'onglet du panneau ouvert seulement ; aucune bulle quand le panneau est fermé |
+| `view` | l'onglet de la vue affichée seulement (comme avant la 1.10.0) |
+
+La bulle reste sur l'onglet d'origine pendant la navigation dans ses sous-menus.
+
+---
+
+## Ouvrir un menu depuis une carte
+
+N'importe quelle carte qui accepte les actions de Home Assistant (tuile, bouton, Bubble Card, Mushroom…) peut ouvrir un menu de la barre avec l'action **`fire-dom-event`** :
+
+```yaml
+type: tile
+entity: light.sejour
+icon_tap_action:            # toucher l'icône → ouvre « Éclairage › Séjour »
+  action: fire-dom-event
+  holm_navbar:
+    open: eclairage/sejour
+tap_action:                 # toucher la carte → allume / éteint le groupe
+  action: toggle
+```
+
+Le **chemin** suit les niveaux de la barre, séparés par `/` : `onglet`, `onglet/tuile` ou `onglet/tuile/tuile`. Chaque niveau est désigné par son **Identifiant** (réglage *Identifiant* de l'onglet ou de la tuile) ou, à défaut, par son **libellé** ; majuscules, accents et espaces ne comptent pas (`Éclairage/Chambre parents` = `eclairage/chambre-parents`).
+
+| `holm_navbar` | Effet |
+|---|---|
+| `open: chemin` (ou directement `holm_navbar: chemin`) | ouvre ce menu (et remplace le panneau ouvert) |
+| `toggle: chemin` | ouvre ce menu, ou le referme s'il est déjà affiché |
+| `back: true` | revient au niveau précédent |
+| `close: true` | referme le panneau |
+
+Une carte placée **dans un panneau** peut aussi l'utiliser pour passer directement à un autre sous-menu. Le menu visé doit avoir un sous-menu ou des cartes ; sinon rien ne se passe et un message `HOLM Navbar : menu introuvable` apparaît dans la console du navigateur.
+
+Pour vos propres scripts (cartes personnalisées, `custom:button-card`…), la même chose existe en JavaScript : `window.holmNavbar.open("eclairage/sejour")`, `.toggle(…)`, `.back()`, `.close()`.
 
 ---
 
@@ -395,13 +462,16 @@ La condition vaut pour la vue où se trouve la carte : mettez-la sur la carte de
 | `haptic` | vibration au toucher (application mobile) | `true` |
 | `accent` | couleur principale | `#26c6da` |
 | `label_lines` | lignes des libellés : `1`, `2`, `3`, `0` (illimité) | `2` |
+| `tab_toggle` | refermer le panneau en touchant de nouveau son onglet | `true` |
+| `close_outside` | refermer le panneau en touchant à côté | `true` |
+| `active_mode` | onglet mis en avant : `auto` (panneau ouvert, sinon la vue), `panel`, `view` | `auto` |
 | `language` | `auto` (langue de HA), `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | `auto` |
 | `music_entity` | lecteur du mini lecteur | — |
 | `music_show` | `active`, `always` | `active` |
 | `music_artwork` | `square`, `vinyl` | `square` |
 | `music_players` | liste de lecteurs surveillés | tous |
 
-Par onglet ou par tuile : `popup` (tuiles du sous-menu, imbricables), `cards` (liste de cartes Lovelace), `cards_position` (`top` ou `bottom`), `panel_width` (`narrow`, `normal`, `large`, `xlarge`, `full`), `cards_columns` (`1` à `3`), `cards_size` (largeur de chaque carte : `{ span: 2 }` ou `{ span: full }`).
+Par onglet ou par tuile : `id` (identifiant pour l'[ouvrir depuis une carte](#ouvrir-un-menu-depuis-une-carte)), `popup` (tuiles du sous-menu, imbricables), `cards` (liste de cartes Lovelace), `cards_position` (`top` ou `bottom`), `panel_width` (`narrow`, `normal`, `large`, `xlarge`, `full`), `cards_columns` (`1` à `3`), `cards_size` (largeur de chaque carte : `{ span: 2 }` ou `{ span: full }`).
 
 ---
 
@@ -482,6 +552,8 @@ routes:
 | Un lecteur n'est pas pris en compte | Seuls les lecteurs de l'intégration **Music Assistant** sont surveillés ; vérifiez la liste *Lecteurs surveillés*. |
 | L'éditeur d'une carte ne s'affiche pas | Attendez une seconde (il est préchargé à l'ouverture de l'éditeur) ou rechargez la page ; vous pouvez aussi passer par l'éditeur de code `{ }`. |
 | La langue n'est pas la bonne | Option **Langue** de la carte maître (par défaut : la langue de votre profil Home Assistant). |
+| Le panneau se ferme quand je touche à côté par erreur | Désactivez **Refermer en touchant à côté** : le panneau se ferme alors avec son onglet. |
+| Une carte avec `holm_navbar` n'ouvre rien | Vérifiez le chemin (identifiants ou libellés séparés par `/`) et que le menu visé a un sous-menu ou des cartes ; la console du navigateur affiche `HOLM Navbar : menu introuvable`. |
 | La nouvelle version ne s'affiche pas | Videz le cache (Ctrl + F5, ou « Recharger les ressources » dans l'application mobile). |
 
 ---

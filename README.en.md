@@ -36,7 +36,15 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.9.0
+### 🆕 What's new in 1.10.0
+
+- 💡 **The panel stays open** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)): opening then closing an entity's more-info (or a card's own window, like Hue-Like Light Card) no longer closes the panel; you are back in the same sub-menu, at the same place. New option **Close by tapping outside** (`close_outside`) so the panel no longer closes by mistake.
+- 🔗 **Open a sub-menu from a card** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)): a `fire-dom-event` action with `holm_navbar` opens a bar menu directly ("Lighting › Living room"). See [Open a menu from a card](#open-a-menu-from-a-card).
+- 👆 **Close by tapping the tab again** ([#13](https://github.com/kaaribou/holm-navbar-card/issues/13)): a second tap on the open panel's tab closes it, even from a sub-sub-menu.
+- 🫧 **The bubble follows the open panel** ([#14](https://github.com/kaaribou/holm-navbar-card/issues/14)): the tab whose panel is open gets the animated bubble, its colour and its label; when the panel closes, the bubble goes back to the current view's tab. Option **Highlighted tab** (`active_mode`).
+- Card update only: refresh the browser (Ctrl+F5).
+
+### What's new in 1.9.0
 
 - 🎯 **Bar centred on the view** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)): on desktop, the bar (bottom or top) is centred on the dashboard content, no longer on the whole screen; the Home Assistant sidebar is no longer counted. Submenus, the mini player and the side rail also stay within the view area.
 - ↔️ **Bar width** ([#11](https://github.com/kaaribou/holm-navbar-card/issues/11)): icons are now **centred** in the bar (no more empty space on the right with few tabs), and a new **Width on desktop** option (`bar_width`): *Normal*, *Fit to the buttons* (`auto`) or a fixed width in pixels (`bar_width: 700`). See [Width and centring](#width-and-centring).
@@ -105,6 +113,8 @@ Card and editor translated into **English, French, German, Spanish, Italian, Dut
 - [Tabs](#tabs)
 - [Sub-menus](#sub-menus)
 - [Cards in the panel](#cards-in-the-panel)
+- [Opening, closing and active tab](#opening-closing-and-active-tab)
+- [Open a menu from a card](#open-a-menu-from-a-card)
 - [Badges](#badges)
 - [Music](#music)
 - [The bar at the top](#the-bar-at-the-top)
@@ -215,6 +225,7 @@ accent: "#ff7043"   # optional: settings for this dashboard
 | **Badge** | Entities to count (see [Badges](#badges)). |
 | **Music note…** | Turns on the music indicator and the list of players on long press (see [Music](#music)). |
 | **Visible only to** | Home Assistant user names. Empty = everyone. |
+| **ID** | Short name (`lighting`) to open this menu from a card (see [Open a menu from a card](#open-a-menu-from-a-card)). Optional: otherwise the label is used. Also available on tiles. |
 
 A tab **with a view** goes there on tap and opens its sub-menu on long press. A tab **without a view** opens its sub-menu directly.
 
@@ -257,6 +268,8 @@ A tab or tile with **only cards** (no tiles) opens its card panel directly. Card
 
 Card actions (tap, long press, navigation, more-info…) work as on a dashboard.
 
+A card in the panel can open an entity's more-info or its own window (Hue-Like Light Card, Bubble Card…): the window shows on top and, when it closes, **the panel is still open**, at the same sub-menu level and scroll position. You can adjust several lamps in a row without retracing your steps.
+
 ### Sizing the cards
 
 | Setting | Effect |
@@ -279,6 +292,60 @@ cards_size:
   - null            # 1 column
   - { span: full }  # whole row
 ```
+
+---
+
+## Opening, closing and active tab
+
+![Tab highlighted while its panel is open](docs/images/onglet-actif-panneau.png)
+
+*The "Éclairage › Séjour" (Lighting › Living room) panel is open: the **Éclairage** tab carries the animated bubble, in its colour, with its label.*
+
+- **Open**: tap a tab without a view (or long-press a tab with a view).
+- **Close**:
+  - tap **the open panel's tab again**, even from a sub-sub-menu (option **Close by tapping the tab again**, `tab_toggle`, on by default);
+  - tap **outside the panel** (option **Close by tapping outside**, `close_outside`, on by default; turn it off so the panel no longer closes by mistake: it then closes with its tab, another tab, or the Escape key);
+  - tap **another tab**: its panel replaces the first one, or its view opens.
+- **More-info and card windows** open above the panel; closing them (cross, Escape, phone back button) **does not** close the panel.
+- **The animated bubble** (tab colour, glow, label when *Labels* = *Active tab*) sits on the highlighted tab. Option **Highlighted tab** (`active_mode`):
+
+| Value | The bubble is on… |
+|---|---|
+| `auto` (default) | the **open panel's** tab; when the panel is closed, the **current view's** tab (no bubble if no tab matches) |
+| `panel` | the open panel's tab only; no bubble when the panel is closed |
+| `view` | the current view's tab only (as before 1.10.0) |
+
+The bubble stays on the original tab while you move through its sub-menus.
+
+---
+
+## Open a menu from a card
+
+Any card that supports Home Assistant actions (tile, button, Bubble Card, Mushroom…) can open a bar menu with the **`fire-dom-event`** action:
+
+```yaml
+type: tile
+entity: light.living_room
+icon_tap_action:            # tap the icon → opens "Lighting › Living room"
+  action: fire-dom-event
+  holm_navbar:
+    open: lighting/living-room
+tap_action:                 # tap the card → toggles the group
+  action: toggle
+```
+
+The **path** follows the bar's levels, separated by `/`: `tab`, `tab/tile` or `tab/tile/tile`. Each level is matched by its **ID** (the tab's or tile's *ID* setting) or, failing that, by its **label**; case, accents and spaces are ignored (`Lighting/Master bedroom` = `lighting/master-bedroom`).
+
+| `holm_navbar` | Effect |
+|---|---|
+| `open: path` (or simply `holm_navbar: path`) | opens this menu (replacing the open panel) |
+| `toggle: path` | opens this menu, or closes it if it is already shown |
+| `back: true` | goes back one level |
+| `close: true` | closes the panel |
+
+A card placed **inside a panel** can use it too, to jump straight to another sub-menu. The target menu must have a sub-menu or cards; otherwise nothing happens and `HOLM Navbar : menu introuvable` is logged in the browser console.
+
+For your own scripts (custom cards, `custom:button-card`…), the same is available in JavaScript: `window.holmNavbar.open("lighting/living-room")`, `.toggle(…)`, `.back()`, `.close()`.
 
 ---
 
@@ -397,13 +464,16 @@ The condition applies to the view the card is in: put it on the card of each vie
 | `haptic` | vibration on tap (mobile app) | `true` |
 | `accent` | main colour | `#26c6da` |
 | `label_lines` | label lines: `1`, `2`, `3`, `0` (unlimited) | `2` |
+| `tab_toggle` | close the panel by tapping its tab again | `true` |
+| `close_outside` | close the panel by tapping outside | `true` |
+| `active_mode` | highlighted tab: `auto` (open panel, otherwise the view), `panel`, `view` | `auto` |
 | `language` | `auto` (HA language), `fr`, `en`, `de`, `es`, `it`, `nl`, `pt`, `pl` | `auto` |
 | `music_entity` | mini player's player | — |
 | `music_show` | `active`, `always` | `active` |
 | `music_artwork` | `square`, `vinyl` | `square` |
 | `music_players` | list of watched players | all |
 
-Per tab or per tile: `popup` (sub-menu tiles, nestable), `cards` (list of Lovelace cards), `cards_position` (`top` or `bottom`), `panel_width` (`narrow`, `normal`, `large`, `xlarge`, `full`), `cards_columns` (`1` to `3`), `cards_size` (width of each card: `{ span: 2 }` or `{ span: full }`).
+Per tab or per tile: `id` (ID to [open it from a card](#open-a-menu-from-a-card)), `popup` (sub-menu tiles, nestable), `cards` (list of Lovelace cards), `cards_position` (`top` or `bottom`), `panel_width` (`narrow`, `normal`, `large`, `xlarge`, `full`), `cards_columns` (`1` to `3`), `cards_size` (width of each card: `{ span: 2 }` or `{ span: full }`).
 
 ---
 
@@ -484,6 +554,8 @@ routes:
 | A player isn't taken into account | Only **Music Assistant** players are watched; check the *Watched players* list. |
 | A card's editor doesn't show | Wait a second (it is preloaded when the editor opens) or reload the page; you can also use the `{ }` code editor. |
 | Wrong language | **Language** option of the main card (default: your Home Assistant profile's language). |
+| The panel closes when I tap outside by mistake | Turn off **Close by tapping outside**: the panel then closes with its tab. |
+| A card with `holm_navbar` opens nothing | Check the path (IDs or labels separated by `/`) and that the target menu has a sub-menu or cards; the browser console shows `HOLM Navbar : menu introuvable`. |
 | The new version doesn't show | Clear the cache (Ctrl + F5, or “Reload resources” in the mobile app). |
 
 ---

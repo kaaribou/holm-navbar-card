@@ -12,9 +12,9 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.9.0";
+  const VERSION = "1.10.0";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
-  const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal" };
+  const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
   const SIZE_SCALE = { normal: 1, large: 1.2, xlarge: 1.4 };
   const MAX_DEPTH = 3; // panneaux imbriqués : onglet → sous-menu → sous-sous-menu
@@ -56,6 +56,7 @@
   // ------------------------------------------------------------------
   const I18N = {
     fr: {
+      f_tab_toggle: "Refermer en touchant de nouveau l'onglet", f_close_outside: "Refermer en touchant à côté", f_active_mode: "Onglet mis en avant", o_am_auto: "Panneau ouvert, sinon la vue", o_am_panel: "Panneau ouvert seulement", o_am_view: "Vue affichée seulement", f_id: "Identifiant (pour l'ouvrir depuis une carte)",
       f_panel_width: "Largeur du panneau", f_cards_columns: "Cartes par ligne", f_span: "Largeur de la carte", o_pw_auto: "Automatique", o_pw_narrow: "Étroit", o_pw_normal: "Normal", o_pw_large: "Large", o_pw_xlarge: "Très large", o_pw_full: "Toute la largeur de l'écran", o_cols: (n) => `${n} par ligne`, o_span: (n) => `${n} colonne${n > 1 ? "s" : ""}`, o_span_full: "Toute la ligne", size_hint: "Taille : largeur du panneau, nombre de cartes par ligne, et largeur de chaque carte.",
       playing: "En cours de lecture", no_playing: "Aucune lecture en cours",
       need_music: "Le lecteur <b>HOLM Music Card</b> est nécessaire pour afficher les lecteurs ici. Installe-le depuis HACS (kaaribou/holm-music-card).",
@@ -96,6 +97,7 @@
       loading: "Chargement de l'éditeur de cartes…",
     },
     en: {
+      f_tab_toggle: "Close by tapping the tab again", f_close_outside: "Close by tapping outside", f_active_mode: "Highlighted tab", o_am_auto: "Open panel, otherwise the view", o_am_panel: "Open panel only", o_am_view: "Current view only", f_id: "ID (to open it from a card)",
       f_panel_width: "Panel width", f_cards_columns: "Cards per row", f_span: "Card width", o_pw_auto: "Automatic", o_pw_narrow: "Narrow", o_pw_normal: "Normal", o_pw_large: "Wide", o_pw_xlarge: "Extra wide", o_pw_full: "Full screen width", o_cols: (n) => `${n} per row`, o_span: (n) => `${n} column${n > 1 ? "s" : ""}`, o_span_full: "Whole row", size_hint: "Size: panel width, number of cards per row and width of each card.",
       playing: "Now playing", no_playing: "Nothing playing",
       need_music: "The <b>HOLM Music Card</b> player is needed to show players here. Install it from HACS (kaaribou/holm-music-card).",
@@ -136,6 +138,7 @@
       loading: "Loading the card editor…",
     },
     de: {
+      f_tab_toggle: "Durch erneutes Tippen auf den Tab schließen", f_close_outside: "Durch Tippen daneben schließen", f_active_mode: "Hervorgehobener Tab", o_am_auto: "Offenes Panel, sonst die Ansicht", o_am_panel: "Nur offenes Panel", o_am_view: "Nur aktuelle Ansicht", f_id: "Kennung (zum Öffnen aus einer Karte)",
       f_navbar_id: "Kennung der Leiste", f_navbar_ref: "Zu übernehmende Leiste", f_navbar_mode: "Rolle dieser Karte", o_master: "Hauptleiste: die Reiter werden hier festgelegt",
       o_reuse: (id, d) => `Leiste „${id}“ übernehmen (Dashboard ${d})`, id_dup: (id, d) => `Die Kennung „${id}“ gehört bereits zur Leiste des Dashboards „${d}“. Um diese Leiste hier zu übernehmen, wählen Sie sie unter „Rolle dieser Karte“, statt die Reiter neu anzulegen.`,
       note_mode: "Eine Hauptkarte genügt: Wählen Sie in den anderen Ansichten und Dashboards „Übernehmen…“.", f_override: "Einstellungen dieser Ansicht", o_this_dash: "Leiste dieses Dashboards übernehmen",
@@ -178,6 +181,7 @@
       loading: "Karteneditor wird geladen…",
     },
     es: {
+      f_tab_toggle: "Cerrar tocando de nuevo la pestaña", f_close_outside: "Cerrar tocando fuera", f_active_mode: "Pestaña resaltada", o_am_auto: "Panel abierto, si no la vista", o_am_panel: "Solo el panel abierto", o_am_view: "Solo la vista actual", f_id: "Identificador (para abrirlo desde una tarjeta)",
       f_navbar_id: "Identificador de la barra", f_navbar_ref: "Barra que reutilizar", f_navbar_mode: "Función de esta tarjeta", o_master: "Barra principal: las pestañas se definen aquí",
       o_reuse: (id, d) => `Reutilizar la barra «${id}» (panel ${d})`, id_dup: (id, d) => `El identificador «${id}» ya es el de la barra del panel «${d}». Para reutilizar esa barra aquí, elígela en «Función de esta tarjeta» en lugar de volver a crear pestañas.`,
       note_mode: "Basta con una tarjeta principal: en las demás vistas y paneles, elige «Reutilizar…».", f_override: "Ajustes propios de esta vista", o_this_dash: "Reutilizar la barra de este panel",
@@ -220,6 +224,7 @@
       loading: "Cargando el editor de tarjetas…",
     },
     it: {
+      f_tab_toggle: "Chiudi toccando di nuovo la scheda", f_close_outside: "Chiudi toccando fuori", f_active_mode: "Scheda evidenziata", o_am_auto: "Pannello aperto, altrimenti la vista", o_am_panel: "Solo il pannello aperto", o_am_view: "Solo la vista attuale", f_id: "Identificatore (per aprirlo da una scheda)",
       f_navbar_id: "Identificativo della barra", f_navbar_ref: "Barra da riutilizzare", f_navbar_mode: "Ruolo di questa scheda", o_master: "Barra principale: le schede sono definite qui",
       o_reuse: (id, d) => `Riutilizza la barra «${id}» (dashboard ${d})`, id_dup: (id, d) => `L'identificativo «${id}» appartiene già alla barra della dashboard «${d}». Per riutilizzare quella barra qui, sceglila in «Ruolo di questa scheda» invece di ricreare le schede.`,
       note_mode: "Basta una scheda principale: nelle altre viste e dashboard scegli «Riutilizza…».", f_override: "Impostazioni di questa vista", o_this_dash: "Riutilizza la barra di questa dashboard",
@@ -262,6 +267,7 @@
       loading: "Caricamento dell'editor delle schede…",
     },
     nl: {
+      f_tab_toggle: "Sluiten door opnieuw op het tabblad te tikken", f_close_outside: "Sluiten door ernaast te tikken", f_active_mode: "Gemarkeerd tabblad", o_am_auto: "Open paneel, anders de weergave", o_am_panel: "Alleen open paneel", o_am_view: "Alleen huidige weergave", f_id: "ID (om het vanuit een kaart te openen)",
       f_navbar_id: "ID van de balk", f_navbar_ref: "Over te nemen balk", f_navbar_mode: "Rol van deze kaart", o_master: "Hoofdbalk: de tabbladen worden hier ingesteld",
       o_reuse: (id, d) => `Balk ‘${id}’ overnemen (dashboard ${d})`, id_dup: (id, d) => `De ID ‘${id}’ hoort al bij de balk van dashboard ‘${d}’. Kies die balk bij ‘Rol van deze kaart’ om hem hier over te nemen, in plaats van opnieuw tabbladen te maken.`,
       note_mode: "Eén hoofdkaart is genoeg: kies in de andere weergaven en dashboards ‘Overnemen…’.", f_override: "Instellingen van deze weergave", o_this_dash: "De balk van dit dashboard overnemen",
@@ -304,6 +310,7 @@
       loading: "Kaarteditor laden…",
     },
     pt: {
+      f_tab_toggle: "Fechar tocando de novo no separador", f_close_outside: "Fechar tocando fora", f_active_mode: "Separador destacado", o_am_auto: "Painel aberto, senão a vista", o_am_panel: "Apenas o painel aberto", o_am_view: "Apenas a vista atual", f_id: "Identificador (para o abrir a partir de um cartão)",
       f_navbar_id: "Identificador da barra", f_navbar_ref: "Barra a reutilizar", f_navbar_mode: "Função deste cartão", o_master: "Barra principal: os separadores são definidos aqui",
       o_reuse: (id, d) => `Reutilizar a barra «${id}» (painel ${d})`, id_dup: (id, d) => `O identificador «${id}» já é o da barra do painel «${d}». Para reutilizar essa barra aqui, escolha-a em «Função deste cartão» em vez de voltar a criar separadores.`,
       note_mode: "Basta um cartão principal: nas outras vistas e painéis, escolha «Reutilizar…».", f_override: "Definições desta vista", o_this_dash: "Reutilizar a barra deste painel",
@@ -346,6 +353,7 @@
       loading: "A carregar o editor de cartões…",
     },
     pl: {
+      f_tab_toggle: "Zamknij, dotykając ponownie zakładki", f_close_outside: "Zamknij, dotykając obok", f_active_mode: "Wyróżniona zakładka", o_am_auto: "Otwarty panel, w przeciwnym razie widok", o_am_panel: "Tylko otwarty panel", o_am_view: "Tylko bieżący widok", f_id: "Identyfikator (aby otworzyć z karty)",
       f_navbar_id: "Identyfikator paska", f_navbar_ref: "Pasek do przejęcia", f_navbar_mode: "Rola tej karty", o_master: "Pasek główny: karty są definiowane tutaj",
       o_reuse: (id, d) => `Przejmij pasek „${id}” (panel ${d})`, id_dup: (id, d) => `Identyfikator „${id}” należy już do paska panelu „${d}”. Aby przejąć ten pasek tutaj, wybierz go w „Rola tej karty” zamiast tworzyć karty od nowa.`,
       note_mode: "Wystarczy jedna karta główna: w pozostałych widokach i panelach wybierz „Przejmij…”.", f_override: "Ustawienia tego widoku", o_this_dash: "Przejmij pasek tego panelu",
@@ -429,6 +437,17 @@
     return p === u || p.startsWith(u + "/");
   };
   const anyMatch = (items, depth = 0) => (items || []).some((p) => matches(routeUrl(p)) || (depth < MAX_DEPTH && anyMatch(p.popup, depth + 1)));
+  const slug = (x) => String(x || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+  // évènement venu d'une boîte de dialogue ouverte (fiche d'entité, fenêtre d'une carte) : la touche Échap est pour elle
+  const DIALOG_RE = /^(HA-DIALOG|WA-DIALOG|DIALOG|HA-MORE-INFO-DIALOG|HA-ADAPTIVE-DIALOG|HA-MD-DIALOG|HA-WA-DIALOG)$/;
+  const inDialog = (e) => {
+    if (e.defaultPrevented || (e.composedPath ? e.composedPath() : []).some((n) => n && n.tagName && DIALOG_RE.test(n.tagName))) return true;
+    // élément actif, à travers les shadow DOM : est-il dans une boîte de dialogue ?
+    let a = document.activeElement;
+    while (a && a.shadowRoot && a.shadowRoot.activeElement) a = a.shadowRoot.activeElement;
+    for (let n = a; n; n = n.parentNode || n.host) if (n.tagName && DIALOG_RE.test(n.tagName)) return true;
+    return false;
+  };
   const hasLevel = (it) => !!((it.popup && it.popup.length) || (it.cards && it.cards.length));
   const userOk = (item, hass) => {
     if (!item.users || !item.users.length) return true;
@@ -461,7 +480,7 @@
         <div class="music" id="music"></div>
         <nav class="dock" id="dock"><div class="bubble" id="bubble"></div><div class="items" id="items"></div></nav>`;
       this.$ = (id) => this.shadowRoot.getElementById(id);
-      this.$("scrim").addEventListener("click", () => this.closePop());
+      this.$("scrim").addEventListener("click", () => { if (this.config && this.config.close_outside === false) return; this.closePop(); });
       // les cartes du panneau vivent hors de l'arbre de Home Assistant : on relaie leurs évènements
       // (actions au toucher, fiches d'entité, boîtes de dialogue…) vers <home-assistant>
       ["hass-action", "hass-more-info", "show-dialog", "hass-notification", "ll-custom", "hass-toggle"].forEach((type) => {
@@ -477,9 +496,18 @@
       });
       this._stack = [];
       this._cardCache = new Map();
-      this._onLoc = () => { this.closePop(); this.render(); this._checkScope(); };
+      // #12 : les fiches d'entité et les boîtes de dialogue (Home Assistant, Hue-Like…) passent par l'historique du navigateur ;
+      // le panneau ne se ferme que si la page change vraiment
+      this._path = location.pathname;
+      this._onLoc = () => {
+        const p = location.pathname;
+        if (p !== this._path) { this._path = p; this.closePop(); }
+        this.render(); this._checkScope();
+      };
+      // #12 : ouvrir un menu depuis une carte (action fire-dom-event avec holm_navbar)
+      this._onCustom = (e) => { const d = e.detail; if (d && d.holm_navbar != null) this.command(d.holm_navbar); };
       this._onResize = () => { this._layout(); this._place(); };
-      this._onKey = (e) => { if (e.key === "Escape" && this.classList.contains("open")) { if (this._stack.length > 1) this._back(); else this.closePop(); } };
+      this._onKey = (e) => { if (e.key === "Escape" && this.classList.contains("open") && !inDialog(e)) { if (this._stack.length > 1) this._back(); else this.closePop(); } };
       this._lastY = 0;
       this._onScroll = (e) => {
         if (!this.config || !this.config.auto_hide) return;
@@ -498,7 +526,12 @@
       window.addEventListener("popstate", this._onLoc);
       window.addEventListener("resize", this._onResize);
       window.addEventListener("keydown", this._onKey);
+      window.addEventListener("ll-custom", this._onCustom);
       document.addEventListener("scroll", this._onScroll, { capture: true, passive: true });
+      window.holmNavbar = {
+        open: (path) => this.openPath(path), toggle: (path) => this.openPath(path, true),
+        close: () => this.closePop(), back: () => this._back(),
+      };
     }
     disconnectedCallback() {
       clearInterval(this._visPoll);
@@ -506,6 +539,7 @@
       window.removeEventListener("popstate", this._onLoc);
       window.removeEventListener("resize", this._onResize);
       window.removeEventListener("keydown", this._onKey);
+      window.removeEventListener("ll-custom", this._onCustom);
       document.removeEventListener("scroll", this._onScroll, { capture: true });
     }
     setup(config, hass, dash) {
@@ -657,7 +691,14 @@
     _routes() {
       return (this.config.routes || []).filter((r) => userOk(r, this.hass));
     }
+    // #14 : l'onglet actif suit le panneau ouvert (auto, panel) ou seulement la vue affichée (view)
     _activeIndex(routes) {
+      const mode = this.config.active_mode || "auto";
+      if (mode !== "view" && this.classList.contains("open") && this._stack.length) {
+        const i = routes.indexOf(this._stack[0]);
+        if (i >= 0) return i;
+      }
+      if (mode === "panel") return -1;
       let idx = routes.findIndex((r) => matches(routeUrl(r)));
       if (idx < 0) idx = routes.findIndex((r) => anyMatch(r.popup));
       return idx;
@@ -682,13 +723,18 @@
           items.appendChild(b);
         });
       }
+      this._refreshActive(routes);
+      this._updateLive();
+    }
+    _refreshActive(routes = this._routes()) {
+      const items = this.$("items");
       const idx = this._activeIndex(routes);
       [...items.children].forEach((el, i) => el.classList.toggle("active", i === idx));
       this._active = idx;
       const t0 = performance.now();
-      const loop = () => { this._place(); if (performance.now() - t0 < 520) requestAnimationFrame(loop); };
-      requestAnimationFrame(loop);
-      this._updateLive();
+      cancelAnimationFrame(this._raf);
+      const loop = () => { this._place(); if (performance.now() - t0 < 520) this._raf = requestAnimationFrame(loop); };
+      this._raf = requestAnimationFrame(loop);
     }
     _place() {
       const items = this.$("items");
@@ -720,6 +766,8 @@
     _tap(r, el) {
       haptic(this.config.haptic);
       el.classList.remove("pop-anim"); void el.offsetWidth; el.classList.add("pop-anim");
+      // #13 : second appui sur l'onglet du panneau ouvert (même dans un sous-menu) → fermeture
+      if (this.config.tab_toggle !== false && this.classList.contains("open") && this._stack[0] === r) return this.closePop();
       const a = r.tap_action;
       if (a && a.action && a.action !== "navigate") return this._run(a, r, el);
       const url = routeUrl(r);
@@ -815,14 +863,54 @@
       }
     }
     // --- panneau (sous-menus imbriqués)
-    openPop(r, el) {
-      this._stack = [r];
+    // #12 : chemin « onglet/tuile/tuile » (identifiant ou libellé, sans accents ni majuscules)
+    _find(path) {
+      const segs = String(path || "").split("/").map((x) => x.trim()).filter(Boolean);
+      if (!segs.length) return null;
+      const pick = (list, seg) => { const k = slug(seg); return (list || []).filter((p) => userOk(p, this.hass)).find((p) => (p.id && slug(p.id) === k) || slug(p.label) === k); };
+      const routes = this._routes();
+      const chain = [];
+      let list = routes;
+      for (const seg of segs) {
+        if (chain.length >= MAX_DEPTH) return null;
+        const it = pick(list, seg);
+        if (!it) return null;
+        chain.push(it);
+        list = it.popup;
+      }
+      return { routes, chain };
+    }
+    openPath(path, toggle = false) {
+      if (this.style.display === "none") return false;
+      const f = this._find(path);
+      if (!f || !hasLevel(f.chain[f.chain.length - 1])) { console.warn("HOLM Navbar : menu introuvable", path); return false; }
+      const same = this.classList.contains("open") && this._stack.length === f.chain.length && f.chain.every((x, i) => x === this._stack[i]);
+      if (toggle && same) { this.closePop(); return true; }
+      const el = this.$("items").children[f.routes.indexOf(f.chain[0])];
+      if (!el) return false;
+      haptic(this.config.haptic);
+      if (this.classList.contains("open") && this._stack[0] === f.chain[0]) { this._stack = f.chain.slice(); this._renderLevel("fwd"); }
+      else this.openPop(f.chain[0], el, f.chain);
+      return true;
+    }
+    // commandes reçues d'une carte : "chemin" | { open | toggle: "chemin" } | { close: true } | { back: true }
+    command(x) {
+      if (typeof x === "string") return this.openPath(x);
+      if (!x || typeof x !== "object") return;
+      if (x.close) return this.closePop();
+      if (x.back) return this._back();
+      if (x.toggle) return this.openPath(x.toggle, true);
+      if (x.open) return this.openPath(x.open);
+    }
+    openPop(r, el, chain) {
+      this._stack = chain && chain.length ? chain.slice() : [r];
       this._popRoute = r;
       clearTimeout(this._plT);
       const d = el.getBoundingClientRect();
       this.$("pop").style.setProperty("--ox", `${d.left + d.width / 2}px`);
       this._renderLevel("");
       this.classList.add("open");
+      this._refreshActive();
     }
     _push(item) {
       if (this._stack.length >= MAX_DEPTH) return;
@@ -939,7 +1027,9 @@
       });
     }
     closePop() {
+      const was = this.classList.contains("open");
       this.classList.remove("open");
+      if (was && this.config) this._refreshActive();
       this._popRoute = null;
       clearTimeout(this._plT);
       this._plT = setTimeout(() => {
@@ -1584,7 +1674,7 @@
       // roue des couleurs : si elle a bougé, elle l'emporte sur le champ texte
       const picked = toHex(v.color_pick);
       if (picked && picked !== toHex(toRgb(old.color || old.icon_color))) v = { ...v, color: picked };
-      ["label", "icon", "url", "entity", "color", "image"].forEach((k) => { if (v[k] === "" || v[k] == null) delete o[k]; else o[k] = v[k]; });
+      ["label", "icon", "url", "entity", "color", "image", "id"].forEach((k) => { if (v[k] === "" || v[k] == null) delete o[k]; else o[k] = v[k]; });
       const act = v.action || "navigate";
       if (act === "navigate") delete o.tap_action;
       else o.tap_action = act === "perform-action" ? { action: act, perform_action: v.perform_action || "" } : { action: act };
@@ -1599,7 +1689,7 @@
     }
     _formData(it) {
       return {
-        label: it.label || "", icon: it.icon || "", url: it.url || "", entity: it.entity || "", image: it.image || "",
+        label: it.label || "", icon: it.icon || "", id: it.id || "", url: it.url || "", entity: it.entity || "", image: it.image || "",
         color: it.color || it.icon_color || "",
         color_pick: toRgb(it.color || it.icon_color) || undefined,
         action: (it.tap_action && it.tap_action.action) || "navigate",
@@ -1654,8 +1744,8 @@
         { type: "grid", name: "", schema: [{ name: "color_pick", selector: { color_rgb: {} } }, { name: "color", selector: { text: {} } }] },
         { name: "action", selector: { select: { mode: "dropdown", options: ACTIONS } } },
         { type: "expandable", name: "", title: isSub ? this.t("exp_tile") : this.t("exp_tab"), schema: isSub
-          ? [{ name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }]
-          : [{ name: "music", selector: { boolean: {} } }, { name: "badge_entities", selector: { entity: { multiple: true } } }, { name: "image", selector: { text: {} } }, { name: "users", selector: { text: { multiple: true } } }, { name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }] },
+          ? [{ name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }, { name: "id", selector: { text: {} } }]
+          : [{ name: "id", selector: { text: {} } }, { name: "music", selector: { boolean: {} } }, { name: "badge_entities", selector: { entity: { multiple: true } } }, { name: "image", selector: { text: {} } }, { name: "users", selector: { text: { multiple: true } } }, { name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }] },
       ];
     }
     // un onglet (depth 0) ou une tuile de sous-menu (depth ≥ 1), avec son sous-menu et ses cartes
@@ -2025,9 +2115,17 @@
             { name: "haptic", selector: { boolean: {} } },
             { name: "accent", selector: { text: {} } },
           ] },
+          { type: "grid", name: "", schema: [
+            { name: "tab_toggle", selector: { boolean: {} } },
+            { name: "close_outside", selector: { boolean: {} } },
+            { name: "active_mode", selector: { select: { mode: "dropdown", options: ["auto", "panel", "view"].map((v) => ({ value: v, label: this.t("o_am_" + v) })) } } },
+          ] },
         ], { ...DEFAULTS, language: "auto", ...c, label_lines: String(linesOf(c)) }, (v) => this._update((cc) => {
-          Object.assign(cc, pick(v, ["theme", "labels", "desktop_position", "mobile_style", "auto_hide", "haptic", "accent", "size"]));
+          Object.assign(cc, pick(v, ["theme", "labels", "desktop_position", "mobile_style", "auto_hide", "haptic", "accent", "size", "tab_toggle", "close_outside", "active_mode"]));
           if (cc.size === "normal") delete cc.size;
+          if (cc.tab_toggle !== false) delete cc.tab_toggle;
+          if (cc.close_outside !== false) delete cc.close_outside;
+          if (!cc.active_mode || cc.active_mode === "auto") delete cc.active_mode;
           const n = parseInt(v.label_lines, 10);
           if (isNaN(n) || n === 2) delete cc.label_lines; else cc.label_lines = n;
           const langChanged = (cc.language || "auto") !== (v.language || "auto");
