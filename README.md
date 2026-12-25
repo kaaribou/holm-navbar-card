@@ -34,7 +34,12 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.10.0
+### 🆕 Nouveautés de la 1.10.1
+
+- 🧩 **Les cartes Tile s'affichent en entier dans les panneaux** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : dans un panneau, une carte Tile native n'affichait que son nom et son icône — ni la valeur (37,6 °C…), ni ses fonctionnalités (modes du thermostat, interrupteur, courbe, liste, saisie d'un nombre…). Elle s'affiche maintenant comme dans un tableau de bord. Les autres cartes natives récentes en profitent aussi.
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.10.0
 
 - 💡 **Le panneau reste ouvert** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : ouvrir puis refermer la fiche d'une entité (ou la fenêtre d'une carte comme Hue-Like Light Card) ne referme plus le panneau ; on retrouve le même sous-menu, au même endroit. Nouvelle option **Refermer en touchant à côté** (`close_outside`) pour ne plus fermer le panneau par erreur.
 - 🔗 **Ouvrir un sous-menu depuis une carte** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : une action `fire-dom-event` avec `holm_navbar` ouvre directement un menu de la barre (« Éclairage › Séjour »). Voir [Ouvrir un menu depuis une carte](#ouvrir-un-menu-depuis-une-carte).
@@ -552,6 +557,7 @@ routes:
 | Un lecteur n'est pas pris en compte | Seuls les lecteurs de l'intégration **Music Assistant** sont surveillés ; vérifiez la liste *Lecteurs surveillés*. |
 | L'éditeur d'une carte ne s'affiche pas | Attendez une seconde (il est préchargé à l'ouverture de l'éditeur) ou rechargez la page ; vous pouvez aussi passer par l'éditeur de code `{ }`. |
 | La langue n'est pas la bonne | Option **Langue** de la carte maître (par défaut : la langue de votre profil Home Assistant). |
+| Une carte Tile n'affiche que son nom et son icône dans un panneau (ni valeur ni fonctionnalités) | Corrigé en 1.10.1 ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : mettez à jour, puis Ctrl + F5. |
 | Le panneau se ferme quand je touche à côté par erreur | Désactivez **Refermer en touchant à côté** : le panneau se ferme alors avec son onglet. |
 | Une carte avec `holm_navbar` n'ouvre rien | Vérifiez le chemin (identifiants ou libellés séparés par `/`) et que le menu visé a un sous-menu ou des cartes ; la console du navigateur affiche `HOLM Navbar : menu introuvable`. |
 | La nouvelle version ne s'affiche pas | Videz le cache (Ctrl + F5, ou « Recharger les ressources » dans l'application mobile). |

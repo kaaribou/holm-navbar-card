@@ -36,7 +36,12 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.10.0
+### 🆕 What's new in 1.10.1
+
+- 🧩 **Tile cards are shown in full in panels** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)): in a panel, a native Tile card only showed its name and icon — neither the value (37.6 °C…) nor its features (thermostat modes, toggle, trend graph, list, number input…). It now looks exactly as on a dashboard. Other recent native cards benefit too.
+- Update: refresh your browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.10.0
 
 - 💡 **The panel stays open** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)): opening then closing an entity's more-info (or a card's own window, like Hue-Like Light Card) no longer closes the panel; you are back in the same sub-menu, at the same place. New option **Close by tapping outside** (`close_outside`) so the panel no longer closes by mistake.
 - 🔗 **Open a sub-menu from a card** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)): a `fire-dom-event` action with `holm_navbar` opens a bar menu directly ("Lighting › Living room"). See [Open a menu from a card](#open-a-menu-from-a-card).
@@ -554,6 +559,7 @@ routes:
 | A player isn't taken into account | Only **Music Assistant** players are watched; check the *Watched players* list. |
 | A card's editor doesn't show | Wait a second (it is preloaded when the editor opens) or reload the page; you can also use the `{ }` code editor. |
 | Wrong language | **Language** option of the main card (default: your Home Assistant profile's language). |
+| A Tile card only shows its name and icon in a panel (no value, no features) | Fixed in 1.10.1 ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)): update, then Ctrl + F5. |
 | The panel closes when I tap outside by mistake | Turn off **Close by tapping outside**: the panel then closes with its tab. |
 | A card with `holm_navbar` opens nothing | Check the path (IDs or labels separated by `/`) and that the target menu has a sub-menu or cards; the browser console shows `HOLM Navbar : menu introuvable`. |
 | The new version doesn't show | Clear the cache (Ctrl + F5, or “Reload resources” in the mobile app). |

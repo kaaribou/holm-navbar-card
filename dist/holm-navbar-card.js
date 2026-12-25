@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.10.0";
+  const VERSION = "1.10.1";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -506,6 +506,20 @@
       };
       // #12 : ouvrir un menu depuis une carte (action fire-dom-event avec holm_navbar)
       this._onCustom = (e) => { const d = e.detail; if (d && d.holm_navbar != null) this.command(d.holm_navbar); };
+      // #15 : la barre est posée sur <body>, hors de <home-assistant>. Les cartes natives (Tile, features…) demandent
+      // une partie de leurs données (format des états, entités…) par des « context-request » qui n'atteignent alors
+      // jamais Home Assistant : on les relaie à <home-assistant>.
+      this.addEventListener("context-request", (e) => {
+        const ha = document.querySelector("home-assistant");
+        if (!ha || e.composedPath().includes(ha)) return;
+        e.stopPropagation();
+        const ev = new Event("context-request", { bubbles: true, composed: true });
+        ev.context = e.context;
+        ev.contextTarget = e.contextTarget || e.composedPath()[0];
+        ev.callback = e.callback;
+        ev.subscribe = e.subscribe;
+        ha.dispatchEvent(ev);
+      });
       this._onResize = () => { this._layout(); this._place(); };
       this._onKey = (e) => { if (e.key === "Escape" && this.classList.contains("open") && !inDialog(e)) { if (this._stack.length > 1) this._back(); else this.closePop(); } };
       this._lastY = 0;

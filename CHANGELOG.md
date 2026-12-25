@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.10.1
+- **Cartes natives complètes dans les panneaux** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : la barre est posée sur `<body>`, hors de `<home-assistant>` ; les cartes natives récentes (Tile, ses fonctionnalités…) obtiennent une partie de leurs données par des événements `context-request` qui n'atteignaient pas Home Assistant. La valeur de l'entité et les fonctionnalités (`climate-hvac-modes`, `toggle`, `trend-graph`, `select-options`, `numeric-input`…) manquaient. La barre relaie maintenant ces demandes à `<home-assistant>`.
+
 ## 1.10.0
 - **Le panneau reste ouvert** ([#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : la fermeture d'une fiche d'entité ou de la fenêtre d'une carte (Hue-Like Light Card…) passe par l'historique du navigateur ; le panneau ne se ferme plus que si la page change vraiment. Sous-menu et position de défilement conservés ; la touche Échap dans une boîte de dialogue ne fait plus reculer le panneau.
 - **Option `close_outside`** (« Refermer en touchant à côté », [#12](https://github.com/kaaribou/holm-navbar-card/issues/12)) : désactivée, le panneau ne se ferme plus en touchant à côté.
