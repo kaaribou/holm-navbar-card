@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.11.0
+- **Panneau en entier sur iPhone** ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)) : la hauteur maximale du panneau retire maintenant la zone de l'encoche / Dynamic Island (`env(safe-area-inset-top)`) et suit la hauteur réelle de l'écran (`100dvh`) ; le haut du panneau n'est plus caché sous la barre d'état dans l'application Home Assistant.
+- **Masquer une tuile** ([#17](https://github.com/kaaribou/holm-navbar-card/issues/17)) : nouvelle option `hide_tile` sur les tuiles (case *Masquer la tuile* dans l'éditeur). La tuile n'apparaît plus dans la grille, mais son sous-menu ou ses cartes restent ouvrables par l'action `holm_navbar` ou `window.holmNavbar`. Dans l'éditeur, la tuile reste dans la liste avec un badge « masquée ».
+- **Mini lecteur effacé pendant un panneau** ([#18](https://github.com/kaaribou/holm-navbar-card/issues/18)) : le mini lecteur flottant disparaît en fondu (et n'intercepte plus les touchers) quand un panneau ou un sous-menu est ouvert ; il revient à la fermeture si la musique joue toujours.
+- Traductions dans les 8 langues.
+
 ## 1.10.1
 - **Cartes natives complètes dans les panneaux** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : la barre est posée sur `<body>`, hors de `<home-assistant>` ; les cartes natives récentes (Tile, ses fonctionnalités…) obtiennent une partie de leurs données par des événements `context-request` qui n'atteignaient pas Home Assistant. La valeur de l'entité et les fonctionnalités (`climate-hvac-modes`, `toggle`, `trend-graph`, `select-options`, `numeric-input`…) manquaient. La barre relaie maintenant ces demandes à `<home-assistant>`.
 

@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.10.1";
+  const VERSION = "1.11.0";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -56,7 +56,7 @@
   // ------------------------------------------------------------------
   const I18N = {
     fr: {
-      f_tab_toggle: "Refermer en touchant de nouveau l'onglet", f_close_outside: "Refermer en touchant à côté", f_active_mode: "Onglet mis en avant", o_am_auto: "Panneau ouvert, sinon la vue", o_am_panel: "Panneau ouvert seulement", o_am_view: "Vue affichée seulement", f_id: "Identifiant (pour l'ouvrir depuis une carte)",
+      f_tab_toggle: "Refermer en touchant de nouveau l'onglet", f_close_outside: "Refermer en touchant à côté", f_active_mode: "Onglet mis en avant", o_am_auto: "Panneau ouvert, sinon la vue", o_am_panel: "Panneau ouvert seulement", o_am_view: "Vue affichée seulement", f_id: "Identifiant (pour l'ouvrir depuis une carte)", f_hide_tile: "Masquer la tuile (sous-menu ouvrable par l'action holm_navbar)", hidden_tile: "masquée",
       f_panel_width: "Largeur du panneau", f_cards_columns: "Cartes par ligne", f_span: "Largeur de la carte", o_pw_auto: "Automatique", o_pw_narrow: "Étroit", o_pw_normal: "Normal", o_pw_large: "Large", o_pw_xlarge: "Très large", o_pw_full: "Toute la largeur de l'écran", o_cols: (n) => `${n} par ligne`, o_span: (n) => `${n} colonne${n > 1 ? "s" : ""}`, o_span_full: "Toute la ligne", size_hint: "Taille : largeur du panneau, nombre de cartes par ligne, et largeur de chaque carte.",
       playing: "En cours de lecture", no_playing: "Aucune lecture en cours",
       need_music: "Le lecteur <b>HOLM Music Card</b> est nécessaire pour afficher les lecteurs ici. Installe-le depuis HACS (kaaribou/holm-music-card).",
@@ -97,7 +97,7 @@
       loading: "Chargement de l'éditeur de cartes…",
     },
     en: {
-      f_tab_toggle: "Close by tapping the tab again", f_close_outside: "Close by tapping outside", f_active_mode: "Highlighted tab", o_am_auto: "Open panel, otherwise the view", o_am_panel: "Open panel only", o_am_view: "Current view only", f_id: "ID (to open it from a card)",
+      f_tab_toggle: "Close by tapping the tab again", f_close_outside: "Close by tapping outside", f_active_mode: "Highlighted tab", o_am_auto: "Open panel, otherwise the view", o_am_panel: "Open panel only", o_am_view: "Current view only", f_id: "ID (to open it from a card)", f_hide_tile: "Hide the tile (submenu still opens with the holm_navbar action)", hidden_tile: "hidden",
       f_panel_width: "Panel width", f_cards_columns: "Cards per row", f_span: "Card width", o_pw_auto: "Automatic", o_pw_narrow: "Narrow", o_pw_normal: "Normal", o_pw_large: "Wide", o_pw_xlarge: "Extra wide", o_pw_full: "Full screen width", o_cols: (n) => `${n} per row`, o_span: (n) => `${n} column${n > 1 ? "s" : ""}`, o_span_full: "Whole row", size_hint: "Size: panel width, number of cards per row and width of each card.",
       playing: "Now playing", no_playing: "Nothing playing",
       need_music: "The <b>HOLM Music Card</b> player is needed to show players here. Install it from HACS (kaaribou/holm-music-card).",
@@ -138,7 +138,7 @@
       loading: "Loading the card editor…",
     },
     de: {
-      f_tab_toggle: "Durch erneutes Tippen auf den Tab schließen", f_close_outside: "Durch Tippen daneben schließen", f_active_mode: "Hervorgehobener Tab", o_am_auto: "Offenes Panel, sonst die Ansicht", o_am_panel: "Nur offenes Panel", o_am_view: "Nur aktuelle Ansicht", f_id: "Kennung (zum Öffnen aus einer Karte)",
+      f_tab_toggle: "Durch erneutes Tippen auf den Tab schließen", f_close_outside: "Durch Tippen daneben schließen", f_active_mode: "Hervorgehobener Tab", o_am_auto: "Offenes Panel, sonst die Ansicht", o_am_panel: "Nur offenes Panel", o_am_view: "Nur aktuelle Ansicht", f_id: "Kennung (zum Öffnen aus einer Karte)", f_hide_tile: "Kachel ausblenden (Untermenü weiter über die Aktion holm_navbar öffnen)", hidden_tile: "ausgeblendet",
       f_navbar_id: "Kennung der Leiste", f_navbar_ref: "Zu übernehmende Leiste", f_navbar_mode: "Rolle dieser Karte", o_master: "Hauptleiste: die Reiter werden hier festgelegt",
       o_reuse: (id, d) => `Leiste „${id}“ übernehmen (Dashboard ${d})`, id_dup: (id, d) => `Die Kennung „${id}“ gehört bereits zur Leiste des Dashboards „${d}“. Um diese Leiste hier zu übernehmen, wählen Sie sie unter „Rolle dieser Karte“, statt die Reiter neu anzulegen.`,
       note_mode: "Eine Hauptkarte genügt: Wählen Sie in den anderen Ansichten und Dashboards „Übernehmen…“.", f_override: "Einstellungen dieser Ansicht", o_this_dash: "Leiste dieses Dashboards übernehmen",
@@ -181,7 +181,7 @@
       loading: "Karteneditor wird geladen…",
     },
     es: {
-      f_tab_toggle: "Cerrar tocando de nuevo la pestaña", f_close_outside: "Cerrar tocando fuera", f_active_mode: "Pestaña resaltada", o_am_auto: "Panel abierto, si no la vista", o_am_panel: "Solo el panel abierto", o_am_view: "Solo la vista actual", f_id: "Identificador (para abrirlo desde una tarjeta)",
+      f_tab_toggle: "Cerrar tocando de nuevo la pestaña", f_close_outside: "Cerrar tocando fuera", f_active_mode: "Pestaña resaltada", o_am_auto: "Panel abierto, si no la vista", o_am_panel: "Solo el panel abierto", o_am_view: "Solo la vista actual", f_id: "Identificador (para abrirlo desde una tarjeta)", f_hide_tile: "Ocultar el mosaico (submenú accesible con la acción holm_navbar)", hidden_tile: "oculto",
       f_navbar_id: "Identificador de la barra", f_navbar_ref: "Barra que reutilizar", f_navbar_mode: "Función de esta tarjeta", o_master: "Barra principal: las pestañas se definen aquí",
       o_reuse: (id, d) => `Reutilizar la barra «${id}» (panel ${d})`, id_dup: (id, d) => `El identificador «${id}» ya es el de la barra del panel «${d}». Para reutilizar esa barra aquí, elígela en «Función de esta tarjeta» en lugar de volver a crear pestañas.`,
       note_mode: "Basta con una tarjeta principal: en las demás vistas y paneles, elige «Reutilizar…».", f_override: "Ajustes propios de esta vista", o_this_dash: "Reutilizar la barra de este panel",
@@ -224,7 +224,7 @@
       loading: "Cargando el editor de tarjetas…",
     },
     it: {
-      f_tab_toggle: "Chiudi toccando di nuovo la scheda", f_close_outside: "Chiudi toccando fuori", f_active_mode: "Scheda evidenziata", o_am_auto: "Pannello aperto, altrimenti la vista", o_am_panel: "Solo il pannello aperto", o_am_view: "Solo la vista attuale", f_id: "Identificatore (per aprirlo da una scheda)",
+      f_tab_toggle: "Chiudi toccando di nuovo la scheda", f_close_outside: "Chiudi toccando fuori", f_active_mode: "Scheda evidenziata", o_am_auto: "Pannello aperto, altrimenti la vista", o_am_panel: "Solo il pannello aperto", o_am_view: "Solo la vista attuale", f_id: "Identificatore (per aprirlo da una scheda)", f_hide_tile: "Nascondi il riquadro (sottomenu apribile con l'azione holm_navbar)", hidden_tile: "nascosto",
       f_navbar_id: "Identificativo della barra", f_navbar_ref: "Barra da riutilizzare", f_navbar_mode: "Ruolo di questa scheda", o_master: "Barra principale: le schede sono definite qui",
       o_reuse: (id, d) => `Riutilizza la barra «${id}» (dashboard ${d})`, id_dup: (id, d) => `L'identificativo «${id}» appartiene già alla barra della dashboard «${d}». Per riutilizzare quella barra qui, sceglila in «Ruolo di questa scheda» invece di ricreare le schede.`,
       note_mode: "Basta una scheda principale: nelle altre viste e dashboard scegli «Riutilizza…».", f_override: "Impostazioni di questa vista", o_this_dash: "Riutilizza la barra di questa dashboard",
@@ -267,7 +267,7 @@
       loading: "Caricamento dell'editor delle schede…",
     },
     nl: {
-      f_tab_toggle: "Sluiten door opnieuw op het tabblad te tikken", f_close_outside: "Sluiten door ernaast te tikken", f_active_mode: "Gemarkeerd tabblad", o_am_auto: "Open paneel, anders de weergave", o_am_panel: "Alleen open paneel", o_am_view: "Alleen huidige weergave", f_id: "ID (om het vanuit een kaart te openen)",
+      f_tab_toggle: "Sluiten door opnieuw op het tabblad te tikken", f_close_outside: "Sluiten door ernaast te tikken", f_active_mode: "Gemarkeerd tabblad", o_am_auto: "Open paneel, anders de weergave", o_am_panel: "Alleen open paneel", o_am_view: "Alleen huidige weergave", f_id: "ID (om het vanuit een kaart te openen)", f_hide_tile: "Tegel verbergen (submenu blijft te openen met de actie holm_navbar)", hidden_tile: "verborgen",
       f_navbar_id: "ID van de balk", f_navbar_ref: "Over te nemen balk", f_navbar_mode: "Rol van deze kaart", o_master: "Hoofdbalk: de tabbladen worden hier ingesteld",
       o_reuse: (id, d) => `Balk ‘${id}’ overnemen (dashboard ${d})`, id_dup: (id, d) => `De ID ‘${id}’ hoort al bij de balk van dashboard ‘${d}’. Kies die balk bij ‘Rol van deze kaart’ om hem hier over te nemen, in plaats van opnieuw tabbladen te maken.`,
       note_mode: "Eén hoofdkaart is genoeg: kies in de andere weergaven en dashboards ‘Overnemen…’.", f_override: "Instellingen van deze weergave", o_this_dash: "De balk van dit dashboard overnemen",
@@ -310,7 +310,7 @@
       loading: "Kaarteditor laden…",
     },
     pt: {
-      f_tab_toggle: "Fechar tocando de novo no separador", f_close_outside: "Fechar tocando fora", f_active_mode: "Separador destacado", o_am_auto: "Painel aberto, senão a vista", o_am_panel: "Apenas o painel aberto", o_am_view: "Apenas a vista atual", f_id: "Identificador (para o abrir a partir de um cartão)",
+      f_tab_toggle: "Fechar tocando de novo no separador", f_close_outside: "Fechar tocando fora", f_active_mode: "Separador destacado", o_am_auto: "Painel aberto, senão a vista", o_am_panel: "Apenas o painel aberto", o_am_view: "Apenas a vista atual", f_id: "Identificador (para o abrir a partir de um cartão)", f_hide_tile: "Ocultar o mosaico (submenu acessível pela ação holm_navbar)", hidden_tile: "oculto",
       f_navbar_id: "Identificador da barra", f_navbar_ref: "Barra a reutilizar", f_navbar_mode: "Função deste cartão", o_master: "Barra principal: os separadores são definidos aqui",
       o_reuse: (id, d) => `Reutilizar a barra «${id}» (painel ${d})`, id_dup: (id, d) => `O identificador «${id}» já é o da barra do painel «${d}». Para reutilizar essa barra aqui, escolha-a em «Função deste cartão» em vez de voltar a criar separadores.`,
       note_mode: "Basta um cartão principal: nas outras vistas e painéis, escolha «Reutilizar…».", f_override: "Definições desta vista", o_this_dash: "Reutilizar a barra deste painel",
@@ -353,7 +353,7 @@
       loading: "A carregar o editor de cartões…",
     },
     pl: {
-      f_tab_toggle: "Zamknij, dotykając ponownie zakładki", f_close_outside: "Zamknij, dotykając obok", f_active_mode: "Wyróżniona zakładka", o_am_auto: "Otwarty panel, w przeciwnym razie widok", o_am_panel: "Tylko otwarty panel", o_am_view: "Tylko bieżący widok", f_id: "Identyfikator (aby otworzyć z karty)",
+      f_tab_toggle: "Zamknij, dotykając ponownie zakładki", f_close_outside: "Zamknij, dotykając obok", f_active_mode: "Wyróżniona zakładka", o_am_auto: "Otwarty panel, w przeciwnym razie widok", o_am_panel: "Tylko otwarty panel", o_am_view: "Tylko bieżący widok", f_id: "Identyfikator (aby otworzyć z karty)", f_hide_tile: "Ukryj kafelek (podmenu otwierane akcją holm_navbar)", hidden_tile: "ukryty",
       f_navbar_id: "Identyfikator paska", f_navbar_ref: "Pasek do przejęcia", f_navbar_mode: "Rola tej karty", o_master: "Pasek główny: karty są definiowane tutaj",
       o_reuse: (id, d) => `Przejmij pasek „${id}” (panel ${d})`, id_dup: (id, d) => `Identyfikator „${id}” należy już do paska panelu „${d}”. Aby przejąć ten pasek tutaj, wybierz go w „Rola tej karty” zamiast tworzyć karty od nowa.`,
       note_mode: "Wystarczy jedna karta główna: w pozostałych widokach i panelach wybierz „Przejmij…”.", f_override: "Ustawienia tego widoku", o_this_dash: "Przejmij pasek tego panelu",
@@ -978,7 +978,8 @@
       this._fillCards(lv.cards || [], lv.cards_size || [], Math.max(1, Math.min(3, parseInt(lv.cards_columns, 10) || 1)));
       pop.classList.toggle("has-cards", !!(lv.cards && lv.cards.length));
       // tuiles
-      const items = (lv.popup || []).filter((p) => userOk(p, this.hass));
+      // #17 : « Masquer la tuile » : la tuile n'est pas affichée, son sous-menu reste ouvrable par l'action holm_navbar
+      const items = (lv.popup || []).filter((p) => userOk(p, this.hass) && !p.hide_tile);
       const g = this.$("grid");
       g.innerHTML = "";
       g.dataset.n = items.length;
@@ -1189,6 +1190,8 @@
       /* mini lecteur Music Assistant */
       .music { position: absolute; left: 50%; bottom: calc(env(safe-area-inset-bottom) + 84px + var(--dd)); transform: translate(-50%, 24px) scale(.96); width: min(calc(100% - 16px), 520px); pointer-events: none; opacity: 0; transition: opacity .35s, transform .45s cubic-bezier(.3,1.4,.5,1); }
       :host([data-music]) .music { pointer-events: auto; opacity: 1; transform: translate(-50%, 0); }
+      /* #18 : le mini lecteur s'efface pendant qu'un panneau ou un sous-menu est ouvert */
+      :host([data-music].open) .music { opacity: 0 !important; pointer-events: none !important; }
       .music holm-music-card { display: block; filter: drop-shadow(0 12px 28px rgba(0,0,0,.45)); }
       :host([data-docked="1"]) .music { bottom: calc(env(safe-area-inset-bottom) + 78px + var(--dd)); }
       :host([data-pos="top"]) .music { bottom: auto; top: calc(var(--hn-top) + 84px + var(--dd)); transform: translate(-50%, -24px) scale(.96); }
@@ -1231,7 +1234,7 @@
       .crumbs .crumb:hover { opacity: .85; }
       .crumbs .cur { color: #fff; overflow: hidden; text-overflow: ellipsis; }
       .crumbs .sep { font-style: normal; opacity: .4; flex: none; }
-      .body { display: flex; flex-direction: column; max-height: calc(100vh - 190px); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
+      .body { display: flex; flex-direction: column; max-height: calc(100vh - 190px - env(safe-area-inset-top)); max-height: calc(100dvh - 190px - env(safe-area-inset-top)); overflow-y: auto; overflow-x: hidden; scrollbar-width: none; margin: 0 -4px; padding: 0 4px; }
       .body::-webkit-scrollbar { display: none; }
       .body.fwd { animation: lvlF .34s cubic-bezier(.3,1.2,.5,1); }
       .body.back { animation: lvlB .34s cubic-bezier(.3,1.2,.5,1); }
@@ -1698,6 +1701,7 @@
       }
       if ("music" in v) { if (v.music) o.music = true; else delete o.music; }
       if ("users" in v) { if (v.users && v.users.length) o.users = v.users; else delete o.users; }
+      if ("hide_tile" in v) { if (v.hide_tile) o.hide_tile = true; else delete o.hide_tile; }
       delete o.icon_color;
       return o; // sous-menu et cartes conservés tels quels depuis la config courante
     }
@@ -1711,6 +1715,7 @@
         badge_entities: (it.badge && it.badge.entities) || [],
         users: it.users || [],
         music: !!it.music,
+        hide_tile: !!it.hide_tile,
       };
     }
     _head(item, fallback, buttons) {
@@ -1722,6 +1727,7 @@
         const extra = [];
         if (it.popup && it.popup.length) extra.push(this.t("n_sub", it.popup.length));
         if (it.cards && it.cards.length) extra.push(this.t("n_cards", it.cards.length));
+        if (it.hide_tile) extra.push(this.t("hidden_tile"));
         t.innerHTML = `<ha-icon icon="${it.icon || "mdi:circle-outline"}" style="color:${colorOf(it.color || it.icon_color, "#26c6da")}"></ha-icon><span>${it.label || it.url || fallback}</span>${extra.length ? ` <small>· ${extra.join(" · ")}</small>` : ""}`;
       };
       ref(item);
@@ -1758,7 +1764,7 @@
         { type: "grid", name: "", schema: [{ name: "color_pick", selector: { color_rgb: {} } }, { name: "color", selector: { text: {} } }] },
         { name: "action", selector: { select: { mode: "dropdown", options: ACTIONS } } },
         { type: "expandable", name: "", title: isSub ? this.t("exp_tile") : this.t("exp_tab"), schema: isSub
-          ? [{ name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }, { name: "id", selector: { text: {} } }]
+          ? [{ name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }, { name: "id", selector: { text: {} } }, { name: "hide_tile", selector: { boolean: {} } }]
           : [{ name: "id", selector: { text: {} } }, { name: "music", selector: { boolean: {} } }, { name: "badge_entities", selector: { entity: { multiple: true } } }, { name: "image", selector: { text: {} } }, { name: "users", selector: { text: { multiple: true } } }, { name: "entity", selector: { entity: {} } }, { name: "perform_action", selector: { text: {} } }] },
       ];
     }

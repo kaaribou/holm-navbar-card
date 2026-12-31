@@ -36,7 +36,14 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.10.1
+### 🆕 What's new in 1.11.0
+
+- 📱 **Full panel on iPhone** ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)): in the Home Assistant app on iPhone, the top of a tall panel no longer slides under the notch / Dynamic Island; its height accounts for the status-bar area and the real screen height.
+- 🙈 **Hide a tile** ([#17](https://github.com/kaaribou/holm-navbar-card/issues/17)): a tile can be removed from the grid while still opening from a card (`holm_navbar` action). See [Hide a tile](#hide-a-tile).
+- 🎵 **The mini player fades out while a panel is open** ([#18](https://github.com/kaaribou/holm-navbar-card/issues/18)): it no longer covers the bottom of an open panel or sub-menu and comes back when it closes.
+- To update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.10.1
 
 - 🧩 **Tile cards are shown in full in panels** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)): in a panel, a native Tile card only showed its name and icon — neither the value (37.6 °C…) nor its features (thermostat modes, toggle, trend graph, list, number input…). It now looks exactly as on a dashboard. Other recent native cards benefit too.
 - Update: refresh your browser (Ctrl+F5); in the mobile app, reset the frontend cache.
@@ -120,6 +127,7 @@ Card and editor translated into **English, French, German, Spanish, Italian, Dut
 - [Cards in the panel](#cards-in-the-panel)
 - [Opening, closing and active tab](#opening-closing-and-active-tab)
 - [Open a menu from a card](#open-a-menu-from-a-card)
+- [Hide a tile](#hide-a-tile)
 - [Badges](#badges)
 - [Music](#music)
 - [The bar at the top](#the-bar-at-the-top)
@@ -354,6 +362,29 @@ For your own scripts (custom cards, `custom:button-card`…), the same is availa
 
 ---
 
+## Hide a tile
+
+To open a sub-menu **only from a card** (without it cluttering the grid), tick **Hide the tile** in the tile's advanced settings (expandable part, under *ID*):
+
+```yaml
+popup:
+  - label: Music
+    id: music
+    hide_tile: true          # not in the grid…
+    cards:
+      - type: custom:holm-music-card
+```
+
+| Where | What you see |
+|---|---|
+| **In the bar** | the tile doesn't show in the grid of its tab or sub-menu; the other tiles close up. |
+| **From a card** | `holm_navbar: { open: misc/music }` (or `window.holmNavbar.open("misc/music")`) opens its sub-menu or cards, with the “Misc › Music” breadcrumb. |
+| **In the editor** | the tile stays in the list so you can edit it, with a small grey **“hidden”** badge next to its name (next to the “n tiles” / “n cards” badges). |
+
+The tile needs a sub-menu or cards to be opened; a hidden tile with no content has no effect. It also follows the *Users* setting: an excluded user can't open it, even from a card.
+
+---
+
 ## Badges
 
 - **Count entities**: choose several entities; the badge shows how many are *active* (on, open, playing, unlocked, alarm armed…).
@@ -391,6 +422,8 @@ In the main card's **Music mini player** section:
 | **Show the mini player** | *Only while playing* (default) or *Always*. |
 | **Artwork style** | Square artwork or spinning vinyl. |
 | **Watched players** | Players taken into account by the music note and the panel. Empty = **all** Music Assistant players. |
+
+While a **panel or sub-menu is open**, the mini player fades out (it no longer hides the bottom of the panel or catches taps); it comes back when the panel closes if music is still playing.
 
 ---
 
@@ -560,6 +593,8 @@ routes:
 | A card's editor doesn't show | Wait a second (it is preloaded when the editor opens) or reload the page; you can also use the `{ }` code editor. |
 | Wrong language | **Language** option of the main card (default: your Home Assistant profile's language). |
 | A Tile card only shows its name and icon in a panel (no value, no features) | Fixed in 1.10.1 ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)): update, then Ctrl + F5. |
+| On iPhone, the top of a panel is hidden under the notch / status bar | Fixed in 1.11.0 ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)): update and reset the app's frontend cache. |
+| The mini player covers the bottom of a panel | Fixed in 1.11.0 ([#18](https://github.com/kaaribou/holm-navbar-card/issues/18)): it fades out while a panel is open. |
 | The panel closes when I tap outside by mistake | Turn off **Close by tapping outside**: the panel then closes with its tab. |
 | A card with `holm_navbar` opens nothing | Check the path (IDs or labels separated by `/`) and that the target menu has a sub-menu or cards; the browser console shows `HOLM Navbar : menu introuvable`. |
 | The new version doesn't show | Clear the cache (Ctrl + F5, or “Reload resources” in the mobile app). |

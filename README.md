@@ -34,7 +34,14 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.10.1
+### 🆕 Nouveautés de la 1.11.0
+
+- 📱 **Panneau en entier sur iPhone** ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)) : dans l'application Home Assistant sur iPhone, le haut d'un grand panneau ne passe plus sous l'encoche / la Dynamic Island ; sa hauteur tient compte de la zone de la barre d'état et de la hauteur réelle de l'écran.
+- 🙈 **Masquer une tuile** ([#17](https://github.com/kaaribou/holm-navbar-card/issues/17)) : une tuile peut être retirée de la grille tout en restant ouvrable depuis une carte (action `holm_navbar`). Voir [Masquer une tuile](#masquer-une-tuile).
+- 🎵 **Le mini lecteur s'efface pendant un panneau** ([#18](https://github.com/kaaribou/holm-navbar-card/issues/18)) : il ne recouvre plus le bas d'un panneau ou d'un sous-menu ouvert et revient à la fermeture.
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.10.1
 
 - 🧩 **Les cartes Tile s'affichent en entier dans les panneaux** ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : dans un panneau, une carte Tile native n'affichait que son nom et son icône — ni la valeur (37,6 °C…), ni ses fonctionnalités (modes du thermostat, interrupteur, courbe, liste, saisie d'un nombre…). Elle s'affiche maintenant comme dans un tableau de bord. Les autres cartes natives récentes en profitent aussi.
 - Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
@@ -118,6 +125,7 @@ Carte et éditeur traduits en **français, anglais, allemand, espagnol, italien,
 - [Cartes dans le panneau](#cartes-dans-le-panneau)
 - [Ouvrir, refermer et onglet actif](#ouvrir-refermer-et-onglet-actif)
 - [Ouvrir un menu depuis une carte](#ouvrir-un-menu-depuis-une-carte)
+- [Masquer une tuile](#masquer-une-tuile)
 - [Pastilles](#pastilles)
 - [Musique](#musique)
 - [La barre en haut](#la-barre-en-haut)
@@ -352,6 +360,29 @@ Pour vos propres scripts (cartes personnalisées, `custom:button-card`…), la m
 
 ---
 
+## Masquer une tuile
+
+Pour ouvrir un sous-menu **uniquement depuis une carte** (sans qu'il encombre la grille), cochez **Masquer la tuile** dans les réglages avancés de la tuile (partie dépliable, sous *Identifiant*) :
+
+```yaml
+popup:
+  - label: Musique
+    id: musique
+    hide_tile: true          # absente de la grille…
+    cards:
+      - type: custom:holm-music-card
+```
+
+| Où | Ce que l'on voit |
+|---|---|
+| **Dans la barre** | la tuile n'apparaît pas dans la grille de son onglet ou de son sous-menu ; les autres tuiles se resserrent. |
+| **Depuis une carte** | `holm_navbar: { open: divers/musique }` (ou `window.holmNavbar.open("divers/musique")`) ouvre bien son sous-menu ou ses cartes, avec le fil d'Ariane « Divers › Musique ». |
+| **Dans l'éditeur** | la tuile reste dans la liste, pour pouvoir la modifier, avec un petit badge gris **« masquée »** à côté de son nom (à côté des badges « n tuiles » / « n cartes »). |
+
+La tuile doit avoir un sous-menu ou des cartes pour être ouverte ; une tuile masquée sans contenu n'a donc aucun effet. Elle respecte aussi le réglage *Utilisateurs* : un utilisateur exclu ne peut pas l'ouvrir, même par une carte.
+
+---
+
 ## Pastilles
 
 - **Compter des entités** : choisissez plusieurs entités ; la pastille affiche combien sont *actives* (allumées, ouvertes, en lecture, déverrouillées, alarme armée…).
@@ -389,6 +420,8 @@ Dans la section **Mini lecteur de musique** de la carte maître :
 | **Afficher le mini lecteur** | *Seulement pendant la lecture* (par défaut) ou *Toujours*. |
 | **Style de pochette** | Pochette carrée ou vinyle qui tourne. |
 | **Lecteurs surveillés** | Les lecteurs pris en compte par la note de musique et le panneau. Vide = **tous** les lecteurs Music Assistant. |
+
+Quand un **panneau ou un sous-menu est ouvert**, le mini lecteur s'efface en fondu (il ne cache plus le bas du panneau et ne capte plus les touchers) ; il réapparaît à la fermeture si la musique joue toujours.
 
 ---
 
@@ -558,6 +591,8 @@ routes:
 | L'éditeur d'une carte ne s'affiche pas | Attendez une seconde (il est préchargé à l'ouverture de l'éditeur) ou rechargez la page ; vous pouvez aussi passer par l'éditeur de code `{ }`. |
 | La langue n'est pas la bonne | Option **Langue** de la carte maître (par défaut : la langue de votre profil Home Assistant). |
 | Une carte Tile n'affiche que son nom et son icône dans un panneau (ni valeur ni fonctionnalités) | Corrigé en 1.10.1 ([#15](https://github.com/kaaribou/holm-navbar-card/issues/15)) : mettez à jour, puis Ctrl + F5. |
+| Sur iPhone, le haut d'un panneau est caché sous l'encoche / la barre d'état | Corrigé en 1.11.0 ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)) : mettez à jour et réinitialisez le cache du frontend de l'application. |
+| Le mini lecteur cache le bas d'un panneau | Corrigé en 1.11.0 ([#18](https://github.com/kaaribou/holm-navbar-card/issues/18)) : il s'efface pendant qu'un panneau est ouvert. |
 | Le panneau se ferme quand je touche à côté par erreur | Désactivez **Refermer en touchant à côté** : le panneau se ferme alors avec son onglet. |
 | Une carte avec `holm_navbar` n'ouvre rien | Vérifiez le chemin (identifiants ou libellés séparés par `/`) et que le menu visé a un sous-menu ou des cartes ; la console du navigateur affiche `HOLM Navbar : menu introuvable`. |
 | La nouvelle version ne s'affiche pas | Videz le cache (Ctrl + F5, ou « Recharger les ressources » dans l'application mobile). |
