@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.11.0";
+  const VERSION = "1.11.1";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -816,8 +816,11 @@
     _fillPlayers() {
       const box = this.$("players"), r = this._popRoute;
       if (!r || !r.music || this._stack.length > 1) { if (box.firstChild) { box.innerHTML = ""; box._key = null; } box.hidden = true; return; }
-      box.hidden = false;
       const list = this._playing(true);
+      // holm-music-card#9 : rien ne joue et l'onglet a aussi des tuiles ou des cartes : on n'affiche que le menu habituel
+      const hasMenu = (r.popup || []).some((p) => userOk(p, this.hass) && !p.hide_tile) || (r.cards || []).length > 0;
+      if (!list.length && hasMenu) { if (box.firstChild) { box.innerHTML = ""; box._key = null; } box.hidden = true; return; }
+      box.hidden = false;
       const key = list.join(",") + "|" + !!customElements.get("holm-music-card");
       if (box._key !== key) {
         box._key = key;

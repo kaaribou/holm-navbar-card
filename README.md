@@ -34,7 +34,12 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.11.0
+### 🆕 Nouveautés de la 1.11.1
+
+- 🎧 **Pas de « Aucune lecture en cours » inutile** ([holm-music-card#9](https://github.com/kaaribou/holm-music-card/issues/9), merci à [@kurtenweb](https://github.com/kurtenweb)) : sur un onglet qui a aussi des tuiles ou des cartes, le bloc des lecteurs n'apparaît à l'appui long **que si quelque chose joue** ; le panneau montre alors directement vos tuiles. Sur un onglet qui n'a que la musique, le message reste affiché. Voir [Les lecteurs en cours à l'appui long](#-les-lecteurs-en-cours-à-lappui-long).
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.11.0
 
 - 📱 **Panneau en entier sur iPhone** ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)) : dans l'application Home Assistant sur iPhone, le haut d'un grand panneau ne passe plus sous l'encoche / la Dynamic Island ; sa hauteur tient compte de la zone de la barre d'état et de la hauteur réelle de l'écran.
 - 🙈 **Masquer une tuile** ([#17](https://github.com/kaaribou/holm-navbar-card/issues/17)) : une tuile peut être retirée de la grille tout en restant ouvrable depuis une carte (action `holm_navbar`). Voir [Masquer une tuile](#masquer-une-tuile).
@@ -407,6 +412,11 @@ Activez **« Note de musique si lecture en cours + lecteurs à l'appui long »**
 ### 🎧 Les lecteurs en cours à l'appui long
 
 Un **appui long** sur cet onglet ouvre le panneau **« En cours de lecture »** : un **mini lecteur** par enceinte qui joue (ou en pause), avec pochette, progression et lecture/pause. **Un toucher sur un mini lecteur ouvre le lecteur complet** (file d'attente, bibliothèque, enceintes…). Si l'onglet a aussi des tuiles de sous-menu, elles s'affichent en dessous.
+
+Quand **rien ne joue** :
+
+- si l'onglet a **aussi des tuiles ou des cartes**, le bloc des lecteurs est **masqué** : le panneau s'ouvre directement sur vos tuiles, sans message « Aucune lecture en cours » ; il réapparaît dès qu'une enceinte joue ;
+- si l'onglet **n'a que la musique**, le panneau affiche « Aucune lecture en cours » et l'invitation à lancer de la musique.
 
 ![Lecteurs en cours](docs/images/lecteurs-en-cours.png)
 

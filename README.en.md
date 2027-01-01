@@ -36,7 +36,12 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.11.0
+### 🆕 What's new in 1.11.1
+
+- 🎧 **No needless "Nothing playing"** ([holm-music-card#9](https://github.com/kaaribou/holm-music-card/issues/9), thanks to [@kurtenweb](https://github.com/kurtenweb)): on a tab that also has tiles or cards, the players block shows on long press **only when something is playing**; the panel then goes straight to your tiles. On a music-only tab, the message still shows. See [Playing players on long press](#-playing-players-on-long-press).
+- Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.11.0
 
 - 📱 **Full panel on iPhone** ([#16](https://github.com/kaaribou/holm-navbar-card/issues/16)): in the Home Assistant app on iPhone, the top of a tall panel no longer slides under the notch / Dynamic Island; its height accounts for the status-bar area and the real screen height.
 - 🙈 **Hide a tile** ([#17](https://github.com/kaaribou/holm-navbar-card/issues/17)): a tile can be removed from the grid while still opening from a card (`holm_navbar` action). See [Hide a tile](#hide-a-tile).
@@ -409,6 +414,11 @@ Turn on **“Music note when playing + players on long press”** on the tab of 
 ### 🎧 Playing players on long press
 
 A **long press** on this tab opens the **“Playing now”** panel: a **mini player** per speaker playing (or paused), with artwork, progress and play/pause. **Tapping a mini player opens the full player** (queue, library, speakers…). If the tab also has sub-menu tiles, they show below.
+
+When **nothing is playing**:
+
+- if the tab **also has tiles or cards**, the players block is **hidden**: the panel opens straight on your tiles, with no "Nothing playing" message; it comes back as soon as a speaker plays;
+- if the tab **has only music**, the panel shows "Nothing playing" and the invitation to start some music.
 
 ![Playing now](docs/images/lecteurs-en-cours.png)
 
