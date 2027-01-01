@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.11.2";
+  const VERSION = "1.11.3";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -408,10 +408,16 @@
     return typeof v === "function" ? v(...args) : v;
   };
 
+  // HACS : tout texte venu de la configuration ou d'une entité est échappé avant d'aller dans du HTML
+  const esc = (v) => String(v == null ? "" : v).replace(/[&<>"']/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[ch]));
+  // couleur : seulement une couleur CSS valide (#hex, rgb(), hsl(), var(--x), nom du thème), sinon la couleur par défaut
   const colorOf = (c, fallback) => {
     if (!c) return fallback;
-    if (c.startsWith("#") || c.startsWith("rgb") || c.startsWith("hsl") || c.startsWith("var(")) return c;
-    return `var(--${c}-color, ${c})`;
+    c = String(c).trim();
+    if (/[;{}<>"'\\]/.test(c)) return fallback;
+        if (/^[a-z][\w-]*$/i.test(c)) return `var(--${c}-color, ${c})`;
+    if (typeof CSS !== "undefined" && CSS.supports && !CSS.supports("color", c)) return fallback;
+    return /^(#|rgba?\(|hsla?\()/i.test(c) ? c : fallback;
   };
   // couleur → [r, g, b] pour le sélecteur de couleur (roue) ; accepte aussi les noms (« red », « teal »…)
   const toRgb = (c) => {
@@ -736,8 +742,8 @@
           const b = document.createElement("button");
           b.className = "it";
           b.style.setProperty("--c", colorOf(r.color || r.icon_color, this.config.accent));
-          const vis = r.image ? `<img src="${r.image}" alt="">` : `<ha-icon icon="${r.icon || "mdi:circle-outline"}"></ha-icon>`;
-          b.innerHTML = `<span class="ic">${vis}<b class="badge"></b></span><span class="lb${/\s/.test((r.label || "").trim()) ? " w" : ""}">${r.label || ""}</span>`;
+          const vis = r.image ? `<img src="${esc(r.image)}" alt="">` : `<ha-icon icon="${esc(r.icon || "mdi:circle-outline")}"></ha-icon>`;
+          b.innerHTML = `<span class="ic">${vis}<b class="badge"></b></span><span class="lb${/\s/.test((r.label || "").trim()) ? " w" : ""}">${esc(r.label || "")}</span>`;
           b.setAttribute("aria-label", r.label || routeUrl(r) || "");
           this._press(b, () => this._tap(r, b), () => this._hold(r, b));
           items.appendChild(b);
@@ -964,8 +970,8 @@
       // en-tête : retour + fil d'Ariane
       const h = this.$("poph");
       if (depth > 1) {
-        const crumbs = this._stack.map((it, i) => `<span class="${i === depth - 1 ? "cur" : "crumb"}" data-i="${i}">${it.label || ""}</span>`).join(`<i class="sep">›</i>`);
-        h.innerHTML = `<button class="bk" aria-label="${this.t("back")}"><ha-icon icon="mdi:chevron-left"></ha-icon></button><ha-icon icon="${lv.icon || "mdi:dots-horizontal"}"></ha-icon><div class="crumbs">${crumbs}</div>`;
+        const crumbs = this._stack.map((it, i) => `<span class="${i === depth - 1 ? "cur" : "crumb"}" data-i="${i}">${esc(it.label || "")}</span>`).join(`<i class="sep">›</i>`);
+        h.innerHTML = `<button class="bk" aria-label="${this.t("back")}"><ha-icon icon="mdi:chevron-left"></ha-icon></button><ha-icon icon="${esc(lv.icon || "mdi:dots-horizontal")}"></ha-icon><div class="crumbs">${crumbs}</div>`;
         h.querySelector(".bk").addEventListener("click", (e) => { e.stopPropagation(); this._back(); });
         h.querySelectorAll(".crumb").forEach((c) => c.addEventListener("click", (e) => {
           e.stopPropagation();
@@ -974,7 +980,7 @@
           this._renderLevel("back");
         }));
       } else {
-        h.innerHTML = `<ha-icon icon="${lv.icon || "mdi:dots-horizontal"}"></ha-icon><span>${lv.label || ""}</span>`;
+        h.innerHTML = `<ha-icon icon="${esc(lv.icon || "mdi:dots-horizontal")}"></ha-icon><span>${esc(lv.label || "")}</span>`;
       }
       const body = this.$("body");
       body.classList.remove("fwd", "back");
@@ -1002,7 +1008,7 @@
         b.className = "tile" + (matches(routeUrl(p)) ? " here" : "") + (sub ? " sub" : "");
         b.style.setProperty("--c", colorOf(p.color || p.icon_color, color));
         b.dataset.entity = p.entity || "";
-        b.innerHTML = `<span class="ti"><ha-icon icon="${p.icon || "mdi:circle-outline"}"></ha-icon></span><span class="tl">${p.label || ""}</span><span class="ts"></span>${sub ? `<ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>` : ""}`;
+        b.innerHTML = `<span class="ti"><ha-icon icon="${esc(p.icon || "mdi:circle-outline")}"></ha-icon></span><span class="tl">${esc(p.label || "")}</span><span class="ts"></span>${sub ? `<ha-icon class="chev" icon="mdi:chevron-right"></ha-icon>` : ""}`;
         this._press(b, () => {
           haptic(this.config.haptic);
           const a = p.tap_action;
@@ -1458,7 +1464,7 @@
       const cid = idOf(this._config);
       const src = master ? this._config : (cid ? store.cfg["id:" + cid] : store.cfg[dashOf()]) || {};
       const l = langOf(src, this._hass);
-      const icons = (src.routes || []).map((r) => `<span style="color:${colorOf(r.color || r.icon_color, "#26c6da")}">${r.image ? `<img src="${r.image}">` : `<ha-icon icon="${r.icon || "mdi:circle-outline"}"></ha-icon>`}</span>`).join("");
+      const icons = (src.routes || []).map((r) => `<span style="color:${esc(colorOf(r.color || r.icon_color, "#26c6da"))}">${r.image ? `<img src="${esc(r.image)}">` : `<ha-icon icon="${esc(r.icon || "mdi:circle-outline")}"></ha-icon>`}</span>`).join("");
       this.shadowRoot.innerHTML = `<style>
         :host{display:block}
         .p{padding:12px 14px;border-radius:20px;background:linear-gradient(180deg,rgba(34,46,56,.8),rgba(14,20,28,.9));border:1px dashed rgba(38,198,218,.55);color:#e6f2f5;font:600 13px system-ui,sans-serif}
@@ -1743,7 +1749,7 @@
         if (it.popup && it.popup.length) extra.push(this.t("n_sub", it.popup.length));
         if (it.cards && it.cards.length) extra.push(this.t("n_cards", it.cards.length));
         if (it.hide_tile) extra.push(this.t("hidden_tile"));
-        t.innerHTML = `<ha-icon icon="${it.icon || "mdi:circle-outline"}" style="color:${colorOf(it.color || it.icon_color, "#26c6da")}"></ha-icon><span>${it.label || it.url || fallback}</span>${extra.length ? ` <small>· ${extra.join(" · ")}</small>` : ""}`;
+        t.innerHTML = `<ha-icon icon="${esc(it.icon || "mdi:circle-outline")}" style="color:${esc(colorOf(it.color || it.icon_color, "#26c6da"))}"></ha-icon><span>${esc(it.label || it.url || fallback)}</span>${extra.length ? ` <small>· ${extra.join(" · ")}</small>` : ""}`;
       };
       ref(item);
       hd.append(t, ...buttons);
@@ -1886,7 +1892,7 @@
         hd.className = "hn-row";
         const tt = document.createElement("div");
         tt.className = "t";
-        tt.innerHTML = `<ha-icon icon="mdi:card-outline" style="color:#26c6da"></ha-icon><span>${String(cfg.type || "?").replace(/^custom:/, "")}</span>${cfg.title || cfg.name ? ` <small>· ${cfg.title || cfg.name}</small>` : ""}`;
+        tt.innerHTML = `<ha-icon icon="mdi:card-outline" style="color:#26c6da"></ha-icon><span>${esc(String(cfg.type || "?").replace(/^custom:/, ""))}</span>${cfg.title || cfg.name ? ` <small>· ${esc(cfg.title || cfg.name)}</small>` : ""}`;
         let ed = null;
         const mode = this._btn("mdi:code-braces", this.t("code_editor"), () => {
           if (!ed || !ed.toggleMode) return;

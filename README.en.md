@@ -36,7 +36,11 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.11.2
+### 🆕 What's new in 1.11.3
+
+- 🔒 **Security** (HACS review): every text from the configuration (labels, icons, images, URLs, card titles) is now escaped before being displayed, and only valid colours are accepted. A label with `<` or `&` displays correctly, and a booby-trapped text pasted into the configuration can no longer run a script. No visual change.
+
+### What's new in 1.11.2
 
 - 🔄 **Panel cards always up to date** ([#19](https://github.com/kaaribou/holm-navbar-card/issues/19), thanks to [@kurtenweb](https://github.com/kurtenweb)): a card placed in a panel (for example HOLM Climate Card) could keep an old value (a 0 °C setpoint instead of 18 °C) until the page was reloaded. The bar now reads the state of the home directly from Home Assistant and gives it to the cards each time a panel opens.
 - Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.

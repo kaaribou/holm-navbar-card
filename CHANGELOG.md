@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.11.3
+- **Sécurité** (relecture HACS, [hacs/default#16767](https://github.com/hacs/default/pull/16767)) : échappement de toutes les valeurs de configuration insérées dans le HTML : onglets (`image`, `icon`, `label`), en-tête et fil d'Ariane des panneaux, tuiles, aperçu en mode édition, éditeur (icône, couleur, libellé, URL, type / titre / nom des cartes).
+- Couleurs : seules les couleurs CSS valides sont acceptées (sinon la couleur par défaut).
+
 ## 1.11.2
 - **Cartes des panneaux figées** ([#19](https://github.com/kaaribou/holm-navbar-card/issues/19)) : la barre ne recevait l'état de Home Assistant que par la carte HOLM Navbar de la vue ; si celle-ci ne recevait plus de mises à jour, les cartes des panneaux gardaient une ancienne valeur jusqu'au rechargement. La barre lit maintenant aussi l'état directement dans Home Assistant (vérification chaque seconde, sans effet quand il est déjà à jour), prend l'état le plus récent à l'ouverture d'un panneau, et le donne aux cartes une fois affichées.
 
