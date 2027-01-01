@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.11.2
+- **Cartes des panneaux figées** ([#19](https://github.com/kaaribou/holm-navbar-card/issues/19)) : la barre ne recevait l'état de Home Assistant que par la carte HOLM Navbar de la vue ; si celle-ci ne recevait plus de mises à jour, les cartes des panneaux gardaient une ancienne valeur jusqu'au rechargement. La barre lit maintenant aussi l'état directement dans Home Assistant (vérification chaque seconde, sans effet quand il est déjà à jour), prend l'état le plus récent à l'ouverture d'un panneau, et le donne aux cartes une fois affichées.
+
 ## 1.11.1
 - **Lecteurs masqués quand rien ne joue** ([holm-music-card#9](https://github.com/kaaribou/holm-music-card/issues/9)) : à l'appui long sur un onglet musique qui a aussi des tuiles (visibles) ou des cartes, le bloc des lecteurs et le message « Aucune lecture en cours » ne s'affichent plus tant que rien ne joue. Un onglet qui n'a que la musique garde le message.
 

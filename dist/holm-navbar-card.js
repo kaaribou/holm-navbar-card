@@ -12,7 +12,7 @@
  * - Interface en 8 langues (fr, en, de, es, it, nl, pt, pl).
  */
 (() => {
-  const VERSION = "1.11.1";
+  const VERSION = "1.11.2";
   const ACTIVE_STATES = ["on", "open", "opening", "unlocked", "playing", "home", "heat", "cool", "heat_cool", "armed_away", "armed_home", "armed_night", "triggered", "detected", "cleaning"];
   const DEFAULTS = { theme: "auto", labels: "active", desktop_position: "bottom", mobile_style: "docked", auto_hide: false, haptic: true, accent: "#26c6da", label_lines: 2, size: "normal", tab_toggle: true, close_outside: true, active_mode: "auto" };
   // taille de la barre (#9) : icônes, libellés, pastilles et hauteur grandissent ensemble
@@ -536,6 +536,10 @@
     connectedCallback() {
       clearInterval(this._visPoll);
       this._visPoll = setInterval(() => { this._area(); const h = hiddenByHA(); if (h !== this._hidHA) { this._hidHA = h; if (h) this.closePop(); this._checkScope(); } }, 500);
+      // #19 : la barre reçoit l'état de la maison par la carte HOLM Navbar de la vue ; si celle-ci ne reçoit plus rien
+      // (vue masquée, autre carte Navbar, type de vue…), on le lit directement dans Home Assistant pour ne jamais rester figé
+      clearInterval(this._hassPoll);
+      this._hassPoll = setInterval(() => { const h = liveHass(); if (h && h !== this.hass && Date.now() - (this._hassTs || 0) > 900) this.hassUpdate = h; }, 1000);
       window.addEventListener("location-changed", this._onLoc);
       window.addEventListener("popstate", this._onLoc);
       window.addEventListener("resize", this._onResize);
@@ -549,6 +553,7 @@
     }
     disconnectedCallback() {
       clearInterval(this._visPoll);
+      clearInterval(this._hassPoll);
       window.removeEventListener("location-changed", this._onLoc);
       window.removeEventListener("popstate", this._onLoc);
       window.removeEventListener("resize", this._onResize);
@@ -575,6 +580,7 @@
     }
     set hassUpdate(hass) {
       this.hass = hass;
+      this._hassTs = Date.now();
       this._tone();
       this._updateLive();
       this._music();
@@ -920,6 +926,9 @@
       if (x.open) return this.openPath(x.open);
     }
     openPop(r, el, chain) {
+      // #19 : toujours l'état le plus récent à l'ouverture
+      const lh = liveHass();
+      if (lh && lh !== this.hass) this.hass = lh;
       this._stack = chain && chain.length ? chain.slice() : [r];
       this._popRoute = r;
       clearTimeout(this._plT);
@@ -1034,7 +1043,6 @@
           this._cardCache.set(key, el);
           if (this._cardCache.size > 40) this._cardCache.delete(this._cardCache.keys().next().value);
         }
-        el.hass = this.hass;
         const w = document.createElement("div");
         w.className = "cw";
         const sp = sizes[k] && sizes[k].span;
@@ -1042,6 +1050,8 @@
         else if (sp && +sp > 1) w.style.gridColumn = `span ${+sp}`;
         w.appendChild(el);
         box.appendChild(w);
+        // #19 : état donné une fois la carte affichée (une carte en cache a pu manquer des changements pendant la fermeture)
+        el.hass = this.hass;
       });
     }
     closePop() {
@@ -1552,6 +1562,8 @@
       }
     }
   }
+  // état de Home Assistant tel que le frontend le connaît (#19)
+  const liveHass = () => { const ha = document.querySelector("home-assistant"); return (ha && ha.hass && ha.hass.states) ? ha.hass : null; };
   const pick = (o, keys) => Object.fromEntries(keys.filter((k) => o[k] !== undefined).map((k) => [k, o[k]]));
   // réglages qu'une carte « fille » peut garder pour sa vue ; avec navbar_id, aussi la couleur, l'apparence, la vibration et les lignes
   const LOCAL_KEYS = ["labels", "desktop_position", "mobile_style", "auto_hide", "size"];

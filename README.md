@@ -34,7 +34,12 @@ HOLM Navbar Card pose en bas de l'écran (ou sur le côté, sur ordinateur) un *
 |---|---|
 | ![Sous-menu](docs/images/sous-menu.png) | ![Lecteurs en cours](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 Nouveautés de la 1.11.1
+### 🆕 Nouveautés de la 1.11.2
+
+- 🔄 **Cartes des panneaux toujours à jour** ([#19](https://github.com/kaaribou/holm-navbar-card/issues/19), merci à [@kurtenweb](https://github.com/kurtenweb)) : une carte placée dans un panneau (par exemple HOLM Climate Card) pouvait garder une ancienne valeur (une consigne à 0 °C au lieu de 18 °C) jusqu'au rechargement de la page. La barre lit maintenant l'état de la maison directement dans Home Assistant et le donne aux cartes à chaque ouverture d'un panneau.
+- Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.
+
+### Nouveautés de la 1.11.1
 
 - 🎧 **Pas de « Aucune lecture en cours » inutile** ([holm-music-card#9](https://github.com/kaaribou/holm-music-card/issues/9), merci à [@kurtenweb](https://github.com/kurtenweb)) : sur un onglet qui a aussi des tuiles ou des cartes, le bloc des lecteurs n'apparaît à l'appui long **que si quelque chose joue** ; le panneau montre alors directement vos tuiles. Sur un onglet qui n'a que la musique, le message reste affiché. Voir [Les lecteurs en cours à l'appui long](#-les-lecteurs-en-cours-à-lappui-long).
 - Mise à jour : rafraîchissez le navigateur (Ctrl+F5) ; dans l'application mobile, réinitialisez le cache du frontend.

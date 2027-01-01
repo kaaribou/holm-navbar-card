@@ -36,7 +36,12 @@ HOLM Navbar Card places at the bottom of the screen (or on the side, on a comput
 |---|---|
 | ![Sub-menu](docs/images/sous-menu.png) | ![Playing now](docs/images/lecteurs-en-cours.png) |
 
-### 🆕 What's new in 1.11.1
+### 🆕 What's new in 1.11.2
+
+- 🔄 **Panel cards always up to date** ([#19](https://github.com/kaaribou/holm-navbar-card/issues/19), thanks to [@kurtenweb](https://github.com/kurtenweb)): a card placed in a panel (for example HOLM Climate Card) could keep an old value (a 0 °C setpoint instead of 18 °C) until the page was reloaded. The bar now reads the state of the home directly from Home Assistant and gives it to the cards each time a panel opens.
+- Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
+
+### What's new in 1.11.1
 
 - 🎧 **No needless "Nothing playing"** ([holm-music-card#9](https://github.com/kaaribou/holm-music-card/issues/9), thanks to [@kurtenweb](https://github.com/kurtenweb)): on a tab that also has tiles or cards, the players block shows on long press **only when something is playing**; the panel then goes straight to your tiles. On a music-only tab, the message still shows. See [Playing players on long press](#-playing-players-on-long-press).
 - Update: refresh the browser (Ctrl+F5); in the mobile app, reset the frontend cache.
